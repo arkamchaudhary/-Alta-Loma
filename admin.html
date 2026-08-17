@@ -1,6 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <!-- Authentication Check -->
+  <script>
+    if (sessionStorage.getItem("adminAuth") !== "true") {
+      // Agar login screen isi page par hai to ye section handle ho jayega, 
+      // warna alag file ho to redirect karega:
+      // window.location.href = "login.html";
+    }
+  </script>
+
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Admin Console | Known Coder</title>
@@ -214,7 +223,7 @@
       </div>
     </div>
 
-    <!-- ================= TAB 3: ANALYTICS (ENHANCED) ================= -->
+    <!-- ================= TAB 3: ANALYTICS ================= -->
     <div id="tab-analytics" class="space-y-6 hidden">
       
       <!-- Top Title -->

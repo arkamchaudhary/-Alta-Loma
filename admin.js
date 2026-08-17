@@ -22,7 +22,8 @@ function handleLogin(e) {
   e.preventDefault();
   var entered = document.getElementById("password-input").value;
   if (entered === ADMIN_SECRET) {
-    sessionStorage.setItem("admin_authenticated", "true");
+    // Corrected to adminAuth
+    sessionStorage.setItem("adminAuth", "true");
     document.getElementById("auth-error").classList.add("hidden");
     document.getElementById("password-input").value = "";
     showDashboard();
@@ -33,7 +34,8 @@ function handleLogin(e) {
 }
 
 function handleLogout() {
-  sessionStorage.removeItem("admin_authenticated");
+  // Corrected to adminAuth
+  sessionStorage.removeItem("adminAuth");
   document.getElementById("login-screen").classList.remove("hidden");
   document.getElementById("dashboard-screen").classList.add("hidden");
   showToast("Console Locked");
@@ -349,6 +351,7 @@ function handleDeleteOrder(orderId) {
   }
 }
 
-if (sessionStorage.getItem("admin_authenticated") === "true") {
+// Check session on page load
+if (sessionStorage.getItem("adminAuth") === "true") {
   showDashboard();
 }
