@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alta Loma - Journal</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #2D382B; /* Dark olive green background matching the screenshot */
+            font-family: 'Inter', sans-serif;
+            color: #ffffff;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Dark Theme Header Section */
+        header {
+            width: 100%;
+            background-color: #2D382B;
+            padding: 20px 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .header-top {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .social-icon, .cart-link {
+            color: #ffffff;
+            font-size: 18px;
+            text-decoration: none;
+            transition: opacity 0.2s ease;
+        }
+
+        .social-icon:hover, .cart-link:hover {
+            opacity: 0.7;
+        }
+
+        .cart-link {
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .cart-link i {
+            font-size: 16px;
+        }
+
+        /* Centered Brand Logo in White */
+        .brand-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+            color: #ffffff;
+            text-decoration: none;
+            margin: 10px 0;
+            text-align: center;
+        }
+
+        /* Navigation Links */
+        nav {
+            margin-top: 15px;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 32px;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .nav-links li a {
+            text-decoration: none;
+            color: #ffffff;
+            font-size: 12px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            font-weight: 500;
+            position: relative;
+            padding-bottom: 4px;
+        }
+
+        /* Active Link Indicator Style (Journal is active with white bottom line) */
+        .nav-links li a.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background-color: #ffffff;
+        }
+
+        .nav-links li a:not(.active):hover {
+            opacity: 0.6;
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            header {
+                padding: 15px 20px;
+            }
+
+            .brand-logo {
+                font-size: 28px;
+            }
+
+            .nav-links {
+                gap: 20px;
+                flex-wrap: wrap;
+            }
+
+            .nav-links li a {
+                font-size: 11px;
+                letter-spacing: 1px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header>
+        <div class="header-top">
+            <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Instagram">
+                <i class="fab fa-instagram"></i>
+            </a>
+            
+            <a href="#cart" class="cart-link" aria-label="Cart">
+                <i class="fas fa-shopping-cart"></i> 
+            </a>
+        </div>
+
+        <a href="#" class="brand-logo">Alta Loma</a>
+
+        <nav>
+            <ul class="nav-links">
+                <li><a href="shop.html">Shop</a></li>
+                <li><a href="journal.html">Journal</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+    <!-- header end  -->
+
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My soap making process</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #2D382B; /* Dark olive green background matching screenshot */
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Single Column / Stacked Blog Post Section */
+        .blog-post-section {
+            width: 100%;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 80px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: #ffffff;
+        }
+
+        .blog-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 56px;
+            font-weight: 400;
+            line-height: 1.15;
+            text-align: center;
+            margin-bottom: 50px;
+            letter-spacing: -1px;
+            color: #ffffff;
+        }
+
+        /* Video / Image Container with Play Overlay */
+        .blog-media-container {
+            width: 100%;
+            max-width: 800px;
+            aspect-ratio: 16 / 10;
+            overflow: hidden;
+            background-color: #3b4639;
+            position: relative;
+            margin-bottom: 50px;
+            cursor: pointer;
+            display: block;
+            text-decoration: none;
+        }
+
+        .blog-media-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.4s ease;
+        }
+
+        .blog-media-container:hover img {
+            transform: scale(1.02);
+        }
+
+        /* Play Button Overlay */
+        .play-button-overlay {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 70px;
+            height: 70px;
+            background-color: rgba(0, 0, 0, 0.4);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.3s ease;
+        }
+
+        .blog-media-container:hover .play-button-overlay {
+            background-color: rgba(0, 0, 0, 0.6);
+        }
+
+        .play-icon {
+            width: 0;
+            height: 0;
+            border-top: 12px solid transparent;
+            border-bottom: 12px solid transparent;
+            border-left: 20px solid #ffffff;
+            margin-left: 4px; /* Centers the triangle optically */
+        }
+
+        /* Article Text Content */
+        .blog-text-content {
+            width: 100%;
+            max-width: 720px;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .blog-paragraph {
+            font-family: 'Inter', sans-serif;
+            font-size: 16px;
+            line-height: 1.7;
+            color: #ffffff;
+            font-weight: 400;
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            .blog-post-section {
+                padding: 40px 20px;
+            }
+
+            .blog-title {
+                font-size: 38px;
+                margin-bottom: 30px;
+            }
+
+            .blog-media-container {
+                margin-bottom: 30px;
+            }
+
+            .blog-paragraph {
+                font-size: 15px;
+                line-height: 1.6;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Section Start -->
+    <section class="blog-post-section">
+        <h1 class="blog-title">My soap making process</h1>
+
+        <!-- Clickable Media/Video Link Box -->
+        <a href="https://youtu.be/4ukDlFfChl4?si=M2kcZ0Xr2I6ojcar" class="blog-media-container" aria-label="Play soap making process video">
+            <img src="collab.webp" alt="Soap making process media">
+            <div class="play-button-overlay">
+                <div class="play-icon"></div>
+            </div>
+        </a>
+
+        <!-- Paragraph Content -->
+        <div class="blog-text-content">
+            <p class="blog-paragraph">It all begins with an idea. Maybe you want to launch a business. Maybe you want to turn a hobby into something more. Or maybe you have a creative project to share with the world. Whatever it is, the way you tell your story online can make all the difference.</p>
+            
+            <p class="blog-paragraph">Don’t worry about sounding professional. Sound like you. There are over 1.5 billion websites out there, but your story is what’s going to separate this one from the rest. If you read the words back and don’t hear your own voice in your head, that’s a good sign you still have more work to do.</p>
+
+            <p>Be clear, be confident and don’t overthink it. The beauty of your story is that it’s going to continue to evolve and your site can evolve with it. Your goal should be to make it feel right for right now. Later will take care of itself. It always does. </p>
+        </div>
+    </section>
+    <!-- Section End -->
+     <!-- footer -->
+      
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alta Loma - Footer Section</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #2D382B; /* Keeps your dark olive green section intact */
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Footer Section */
+        .footer-section {
+            width: 100%;
+            background-color: #EFECE6; /* Explicit light background for footer */
+            padding: 80px 60px;
+            border-top: 1px solid #d4cfc4;
+        }
+
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1.5fr 1fr;
+            gap: 60px;
+            align-items: start;
+        }
+
+        /* Column 1: Image & Instagram Link */
+        .footer-col-left {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .footer-image-link {
+            display: block;
+            width: 100%;
+            max-width: 280px;
+            aspect-ratio: 1 / 1;
+            overflow: hidden;
+            background-color: #e3dfd8;
+            text-decoration: none;
+        }
+
+        .footer-image-link img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+
+        .footer-image-link:hover img {
+            transform: scale(1.02);
+        }
+
+        .footer-instagram-text {
+            font-size: 13px;
+            color: #1a1a1a;
+        }
+
+        .footer-instagram-text a, .footer-col-right a, .squarespace-credit a {
+            color: #1a1a1a;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .footer-instagram-text a:hover, .footer-col-right a:hover, .squarespace-credit a:hover {
+            opacity: 0.6;
+        }
+
+        /* Column 2: Newsletter Signup */
+        .footer-col-middle {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            max-width: 420px;
+        }
+
+        .newsletter-text {
+            font-size: 15px;
+            line-height: 1.5;
+            color: #1a1a1a;
+        }
+
+        .newsletter-form {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .email-input {
+            width: 100%;
+            padding: 16px 20px;
+            background-color: #ffffff;
+            border: 1px solid #d4cfc4;
+            font-size: 14px;
+            font-family: 'Inter', sans-serif;
+            color: #1a1a1a;
+            outline: none;
+        }
+
+        .email-input::placeholder {
+            color: #888888;
+        }
+
+        .sign-up-btn {
+            display: inline-block;
+            align-self: flex-start;
+            padding: 12px 32px;
+            border: 1px solid #1a1a1a;
+            border-radius: 50px;
+            background-color: transparent;
+            color: #1a1a1a;
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .sign-up-btn:hover {
+            background-color: #1a1a1a;
+            color: #EFECE6;
+        }
+
+        /* Column 3: Navigation Links */
+        .footer-col-right {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            align-items: flex-end;
+        }
+
+        .footer-nav-link {
+            font-size: 13px;
+            color: #1a1a1a;
+            text-decoration: none;
+            transition: opacity 0.2s;
+        }
+
+        .footer-nav-link:hover {
+            opacity: 0.6;
+        }
+
+        .squarespace-credit {
+            margin-top: 6px;
+            font-size: 13px;
+            color: #1a1a1a;
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 968px) {
+            .footer-section {
+                padding: 40px 20px;
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .footer-col-right {
+                align-items: flex-start;
+            }
+
+            .footer-image-link {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    
+    <!-- Section Start -->
+    <section class="footer-section">
+        <div class="footer-container">
+            <!-- Left Column: Image & Instagram link -->
+            <div class="footer-col-left">
+                <div class="footer-image-box">
+                    <img src="f image.webp" alt="Product thumbnail">
+                </div>
+                <p class="footer-instagram-text">Follow us on <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a></p>
+            </div>
+
+            <!-- Middle Column: Newsletter Signup Form -->
+            <div class="footer-col-middle">
+                <p class="newsletter-text">Sign up to receive updates and 10% off your first purchase.</p>
+                <form class="newsletter-form" onsubmit="event.preventDefault();">
+                    <input type="email" class="email-input" placeholder="Email Address" required>
+                    <button type="submit" class="sign-up-btn">Sign Up</button>
+                </form>
+            </div>
+
+            <!-- Right Column: Navigation Links & Squarespace Credit -->
+            <div class="footer-col-right">
+                <a href="shop.html" class="footer-nav-link">Shop</a>
+                <a href="journal.html" class="footer-nav-link">Journal</a>
+                <a href="about.html" class="footer-nav-link">About</a>
+                <a href="contact.html" class="footer-nav-link">Contact</a>
+                
+                <p class="squarespace-credit">Made with <a href="https://www.squarespace.com" target="_blank" rel="noopener noreferrer">Squarespace</a></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Section End -->
+
+</body>
+</html>
+</body>
+</html>

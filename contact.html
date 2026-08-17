@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alta Loma - About</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #8C442C; /* Deep warm brown/terra-cotta background matching screenshot */
+            font-family: 'Inter', sans-serif;
+            color: #ffffff;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Brown Theme Header Section */
+        header {
+            width: 100%;
+            background-color: #8C442C;
+            padding: 20px 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .header-top {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .social-icon, .cart-link {
+            color: #ffffff;
+            font-size: 18px;
+            text-decoration: none;
+            transition: opacity 0.2s ease;
+        }
+
+        .social-icon:hover, .cart-link:hover {
+            opacity: 0.7;
+        }
+
+        .cart-link {
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .cart-link i {
+            font-size: 16px;
+        }
+
+        /* Centered Brand Logo in White */
+        .brand-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+            color: #ffffff;
+            text-decoration: none;
+            margin: 10px 0;
+            text-align: center;
+        }
+
+        /* Navigation Links */
+        nav {
+            margin-top: 15px;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 32px;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .nav-links li a {
+            text-decoration: none;
+            color: #ffffff;
+            font-size: 12px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            font-weight: 500;
+            position: relative;
+            padding-bottom: 4px;
+        }
+
+        /* Active Link Indicator Style (About is active with white bottom line) */
+        .nav-links li a.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background-color: #ffffff;
+        }
+
+        .nav-links li a:not(.active):hover {
+            opacity: 0.6;
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            header {
+                padding: 15px 20px;
+            }
+
+            .brand-logo {
+                font-size: 28px;
+            }
+
+            .nav-links {
+                gap: 20px;
+                flex-wrap: wrap;
+            }
+
+            .nav-links li a {
+                font-size: 11px;
+                letter-spacing: 1px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header>
+        <div class="header-top">
+            <a href="https://www.instagram.com/squarespace?igsh=MWtzOWJuejkzY2IxNQ==" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Instagram">
+                <i class="fab fa-instagram"></i>
+            </a>
+            
+            <a href="#cart" class="cart-link" aria-label="Cart">
+                <i class="fas fa-shopping-cart"></i> 
+            </a>
+        </div>
+
+        <a href="#" class="brand-logo">Alta Loma</a>
+
+        <nav>
+            <ul class="nav-links">
+                <li><a href="shop.html">Shop</a></li>
+                <li><a href="journal.html">Journal</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+<!-- header end  -->
+<!-- contact us -->
+ <!-- Section Start -->
+<style>
+    .contact-section {
+        width: 100%;
+        background-color: #8C442C; /* Matching brown/terra-cotta theme background */
+        padding: 80px 100px;
+        color: #ffffff;
+        font-family: 'Inter', sans-serif;
+    }
+
+    .contact-container {
+        max-width: 1300px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 60px;
+    }
+
+    /* Left Form Column */
+    .contact-form-wrapper {
+        flex: 1.1;
+        display: flex;
+        flex-direction: column;
+        max-width: 600px;
+    }
+
+    .contact-heading {
+        font-family: 'Playfair Display', serif;
+        font-size: 56px;
+        font-weight: 400;
+        margin-bottom: 40px;
+        letter-spacing: -1px;
+        color: #ffffff;
+    }
+
+    .contact-form {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+    }
+
+    .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .form-row {
+        display: flex;
+        gap: 20px;
+    }
+
+    .form-row .form-group {
+        flex: 1;
+    }
+
+    .form-label {
+        font-size: 13px;
+        font-weight: 500;
+        color: #ffffff;
+    }
+
+    .form-sublabel {
+        font-size: 12px;
+        color: rgba(255, 255, 255, 0.85);
+        padding-left: 16px;
+    }
+
+    /* Rounded Pill-Shaped Inputs and Textarea matching the SEND button style */
+    .form-input, .form-textarea {
+        width: 100%;
+        background: transparent;
+        border: 1px solid rgba(255, 255, 255, 0.8);
+        border-radius: 50px; /* Fully rounded pill shape */
+        padding: 14px 24px;
+        color: #ffffff;
+        font-family: 'Inter', sans-serif;
+        font-size: 14px;
+        outline: none;
+        transition: border-color 0.2s;
+    }
+
+    /* Textarea needs slightly different padding and border-radius so it looks balanced */
+    .form-textarea {
+        border-radius: 30px;
+        min-height: 140px;
+        padding: 20px 24px;
+        resize: vertical;
+    }
+
+    .form-input:focus, .form-textarea:focus {
+        border-color: #ffffff;
+    }
+
+    /* Radio Group Styling */
+    .radio-group-label {
+        font-size: 13px;
+        font-weight: 500;
+        color: #ffffff;
+        margin-bottom: 8px;
+        margin-top: 6px;
+    }
+
+    .radio-options {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .radio-label {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 14px;
+        cursor: pointer;
+        color: #ffffff;
+    }
+
+    .radio-input {
+        appearance: none;
+        width: 16px;
+        height: 16px;
+        border: 1px solid rgba(255, 255, 255, 0.8);
+        border-radius: 50%;
+        outline: none;
+        position: relative;
+        cursor: pointer;
+        background: transparent;
+    }
+
+    .radio-input:checked::after {
+        content: '';
+        position: absolute;
+        top: 3px;
+        left: 3px;
+        width: 8px;
+        height: 8px;
+        background-color: #ffffff;
+        border-radius: 50%;
+    }
+
+    /* Submit Button */
+    .submit-btn {
+        display: inline-block;
+        align-self: flex-start;
+        padding: 14px 40px;
+        border: 1px solid #ffffff;
+        border-radius: 50px;
+        background-color: transparent;
+        color: #ffffff;
+        font-size: 11px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        margin-top: 10px;
+    }
+
+    .submit-btn:hover {
+        background-color: #ffffff;
+        color: #8C442C;
+    }
+
+    /* Right Image Column */
+    .contact-image-wrapper {
+        flex: 1;
+        max-width: 580px;
+        aspect-ratio: 1 / 1;
+        overflow: hidden;
+        background-color: #723421;
+    }
+
+    .contact-image-wrapper img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+
+    /* Mobile Responsiveness */
+    @media (max-width: 968px) {
+        .contact-section {
+            padding: 40px 20px;
+        }
+
+        .contact-container {
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .contact-form-wrapper {
+            max-width: 100%;
+            width: 100%;
+        }
+
+        .contact-heading {
+            font-size: 38px;
+            margin-bottom: 25px;
+        }
+
+        .form-row {
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .contact-image-wrapper {
+            width: 100%;
+            max-width: 100%;
+        }
+    }
+</style>
+
+<section class="contact-section">
+    <div class="contact-container">
+        <!-- Left Column: Form -->
+        <div class="contact-form-wrapper">
+            <h2 class="contact-heading">Contact me</h2>
+            <form class="contact-form" onsubmit="event.preventDefault();">
+                <!-- Name Row -->
+                <div class="form-group">
+                    <label class="form-label">Name</label>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <input type="text" class="form-input" required>
+                            <span class="form-sublabel">First Name (required)</span>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" class="form-input" required>
+                            <span class="form-sublabel">Last Name (required)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Email Field -->
+                <div class="form-group">
+                    <label class="form-label">Email (required)</label>
+                    <input type="email" class="form-input" required>
+                </div>
+
+                <!-- Message Field -->
+                <div class="form-group">
+                    <label class="form-label">Message (required)</label>
+                    <textarea class="form-textarea" required></textarea>
+                </div>
+
+                <!-- Radio Options -->
+                <div class="form-group">
+                    <span class="radio-group-label">Interested in</span>
+                    <div class="radio-options">
+                        <label class="radio-label">
+                            <input type="radio" name="interest" class="radio-input"> Stockist Inquiry
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="interest" class="radio-input"> Custom Collaboration
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="interest" class="radio-input"> Workshop
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" class="submit-btn">Send</button>
+            </form>
+        </div>
+
+        <!-- Right Column: Image -->
+        <div class="contact-image-wrapper">
+            <img src="us.webp" alt="Botanical and stone arrangement">
+        </div>
+    </div>
+</section>
+<!-- Section End -->
+<!-- footer -->
+    
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alta Loma - Footer Section</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #2D382B; /* Keeps your dark olive green section intact */
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Footer Section */
+        .footer-section {
+            width: 100%;
+            background-color: #EFECE6; /* Explicit light background for footer */
+            padding: 80px 60px;
+            border-top: 1px solid #d4cfc4;
+        }
+
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1.5fr 1fr;
+            gap: 60px;
+            align-items: start;
+        }
+
+        /* Column 1: Image & Instagram Link */
+        .footer-col-left {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .footer-image-link {
+            display: block;
+            width: 100%;
+            max-width: 280px;
+            aspect-ratio: 1 / 1;
+            overflow: hidden;
+            background-color: #e3dfd8;
+            text-decoration: none;
+        }
+
+        .footer-image-link img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+
+        .footer-image-link:hover img {
+            transform: scale(1.02);
+        }
+
+        .footer-instagram-text {
+            font-size: 13px;
+            color: #1a1a1a;
+        }
+
+        .footer-instagram-text a, .footer-col-right a, .squarespace-credit a {
+            color: #1a1a1a;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .footer-instagram-text a:hover, .footer-col-right a:hover, .squarespace-credit a:hover {
+            opacity: 0.6;
+        }
+
+        /* Column 2: Newsletter Signup */
+        .footer-col-middle {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            max-width: 420px;
+        }
+
+        .newsletter-text {
+            font-size: 15px;
+            line-height: 1.5;
+            color: #1a1a1a;
+        }
+
+        .newsletter-form {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .email-input {
+            width: 100%;
+            padding: 16px 20px;
+            background-color: #ffffff;
+            border: 1px solid #d4cfc4;
+            font-size: 14px;
+            font-family: 'Inter', sans-serif;
+            color: #1a1a1a;
+            outline: none;
+        }
+
+        .email-input::placeholder {
+            color: #888888;
+        }
+
+        .sign-up-btn {
+            display: inline-block;
+            align-self: flex-start;
+            padding: 12px 32px;
+            border: 1px solid #1a1a1a;
+            border-radius: 50px;
+            background-color: transparent;
+            color: #1a1a1a;
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .sign-up-btn:hover {
+            background-color: #1a1a1a;
+            color: #EFECE6;
+        }
+
+        /* Column 3: Navigation Links */
+        .footer-col-right {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            align-items: flex-end;
+        }
+
+        .footer-nav-link {
+            font-size: 13px;
+            color: #1a1a1a;
+            text-decoration: none;
+            transition: opacity 0.2s;
+        }
+
+        .footer-nav-link:hover {
+            opacity: 0.6;
+        }
+
+        .squarespace-credit {
+            margin-top: 6px;
+            font-size: 13px;
+            color: #1a1a1a;
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 968px) {
+            .footer-section {
+                padding: 40px 20px;
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .footer-col-right {
+                align-items: flex-start;
+            }
+
+            .footer-image-link {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    
+    <!-- Section Start -->
+    <section class="footer-section">
+        <div class="footer-container">
+            <!-- Left Column: Image & Instagram link -->
+            <div class="footer-col-left">
+                <div class="footer-image-box">
+                    <img src="f image.webp" alt="Product thumbnail">
+                </div>
+                <p class="footer-instagram-text">Follow us on <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a></p>
+            </div>
+
+            <!-- Middle Column: Newsletter Signup Form -->
+            <div class="footer-col-middle">
+                <p class="newsletter-text">Sign up to receive updates and 10% off your first purchase.</p>
+                <form class="newsletter-form" onsubmit="event.preventDefault();">
+                    <input type="email" class="email-input" placeholder="Email Address" required>
+                    <button type="submit" class="sign-up-btn">Sign Up</button>
+                </form>
+            </div>
+
+            <!-- Right Column: Navigation Links & Squarespace Credit -->
+            <div class="footer-col-right">
+                <a href="shop.html" class="footer-nav-link">Shop</a>
+                <a href="journal.html" class="footer-nav-link">Journal</a>
+                <a href="about.html" class="footer-nav-link">About</a>
+                <a href="contact.html" class="footer-nav-link">Contact</a>
+                <p class="squarespace-credit">Made with <a href="https://www.squarespace.com" target="_blank" rel="noopener noreferrer">Squarespace</a></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Section End -->
+
+</body>
+</html>

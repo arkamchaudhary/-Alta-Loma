@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alta Loma - About</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #8C442C; /* Deep warm brown/terra-cotta background matching screenshot */
+            font-family: 'Inter', sans-serif;
+            color: #ffffff;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Brown Theme Header Section */
+        header {
+            width: 100%;
+            background-color: #8C442C;
+            padding: 20px 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .header-top {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .social-icon, .cart-link {
+            color: #ffffff;
+            font-size: 18px;
+            text-decoration: none;
+            transition: opacity 0.2s ease;
+        }
+
+        .social-icon:hover, .cart-link:hover {
+            opacity: 0.7;
+        }
+
+        .cart-link {
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .cart-link i {
+            font-size: 16px;
+        }
+
+        /* Centered Brand Logo in White */
+        .brand-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+            color: #ffffff;
+            text-decoration: none;
+            margin: 10px 0;
+            text-align: center;
+        }
+
+        /* Navigation Links */
+        nav {
+            margin-top: 15px;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 32px;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .nav-links li a {
+            text-decoration: none;
+            color: #ffffff;
+            font-size: 12px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            font-weight: 500;
+            position: relative;
+            padding-bottom: 4px;
+        }
+
+        /* Active Link Indicator Style (About is active with white bottom line) */
+        .nav-links li a.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background-color: #ffffff;
+        }
+
+        .nav-links li a:not(.active):hover {
+            opacity: 0.6;
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            header {
+                padding: 15px 20px;
+            }
+
+            .brand-logo {
+                font-size: 28px;
+            }
+
+            .nav-links {
+                gap: 20px;
+                flex-wrap: wrap;
+            }
+
+            .nav-links li a {
+                font-size: 11px;
+                letter-spacing: 1px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header>
+        <div class="header-top">
+            <a href="https://www.instagram.com/squarespace?igsh=MWtzOWJuejkzY2IxNQ==" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Instagram">
+                <i class="fab fa-instagram"></i>
+            </a>
+            
+            <a href="#cart" class="cart-link" aria-label="Cart">
+                <i class="fas fa-shopping-cart"></i> 
+            </a>
+        </div>
+
+        <a href="#" class="brand-logo">Alta Loma</a>
+
+        <nav>
+            <ul class="nav-links">
+                <li><a href="shop.html">Shop</a></li>
+                <li><a href="journal.html">Journal</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+<!-- header end  -->
+ <!-- first pic strt -->
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maxine - About Section</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #8C442C; /* Deep warm brown/terra-cotta background matching the header theme */
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* About Section (Text on left, Image on right, matching the uploaded image) */
+        .about-section {
+            width: 100%;
+            background-color: #8C442C;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 80px 100px;
+            gap: 60px;
+        }
+
+        .about-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            color: #ffffff;
+            padding-right: 20px;
+        }
+
+        .about-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 56px;
+            font-weight: 400;
+            line-height: 1.15;
+            margin-bottom: 24px;
+            letter-spacing: -1px;
+            color: #ffffff;
+        }
+
+        .about-description {
+            font-family: 'Inter', sans-serif;
+            font-size: 15px;
+            line-height: 1.6;
+            color: #ffffff;
+            font-weight: 400;
+            max-width: 480px;
+        }
+
+        .about-image-container {
+            flex: 1;
+            max-width: 580px;
+            aspect-ratio: 1 / 1;
+            overflow: hidden;
+            background-color: #723421;
+        }
+
+        .about-image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 968px) {
+            .about-section {
+                flex-direction: column;
+                padding: 40px 20px;
+                text-align: left;
+                gap: 40px;
+            }
+
+            .about-content {
+                padding-right: 0;
+            }
+
+            .about-image-container {
+                width: 100%;
+                max-width: 100%;
+            }
+
+            .about-title {
+                font-size: 38px;
+                margin-bottom: 20px;
+            }
+
+            .about-description {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Section Start -->
+    <section class="about-section">
+        <div class="about-content">
+            <h2 class="about-title">Maxine has been<br>making soap and<br>skincare since 2012.</h2>
+            <p class="about-description">It all begins with an idea. Maybe you want to launch a business. Maybe you want to turn a hobby into something more. Or maybe you have a creative project to share with the world. Whatever it is, the way you tell your story online can make all the difference.</p>
+        </div>
+        <div class="about-image-container">
+            <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=1000&q=80" alt="Maxine portrait">
+        </div>
+    </section>
+    <!-- Section End -->
+<!-- 2nd pic strt -->
+ <!-- Section Start -->
+<style>
+    .earth-hero-section {
+        position: relative;
+        width: 100%;
+        min-height: 60vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 80px 20px;
+        background-image: url('https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?auto=format&fit=crop&w=1600&q=80'); /* Yahan apni image ka path daal dena */
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+    }
+
+    /* Dark overlay taaki text clearly readable ho */
+    .earth-hero-section::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.25);
+        z-index: 1;
+    }
+
+    .earth-hero-content {
+        position: relative;
+        z-index: 2;
+        max-width: 800px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+    }
+
+    /* Top and Bottom small lines matching your layout */
+    .earth-line {
+        width: 40px;
+        height: 1px;
+        background-color: #ffffff;
+        opacity: 0.8;
+    }
+
+    .earth-title {
+        font-family: 'Playfair Display', serif;
+        font-style: italic;
+        font-weight: 400;
+        font-size: 56px;
+        line-height: 1.2;
+        color: #ffffff;
+        letter-spacing: -0.5px;
+    }
+
+    /* Mobile Responsiveness */
+    @media (max-width: 768px) {
+        .earth-hero-section {
+            min-height: 50vh;
+            padding: 60px 20px;
+        }
+
+        .earth-title {
+            font-size: 36px;
+        }
+    }
+</style>
+
+<section class="earth-hero-section">
+    <div class="earth-hero-content">
+        <div class="earth-line"></div>
+        <h2 class="earth-title">From the Earth,<br>for the body</h2>
+        <div class="earth-line"></div>
+    </div>
+</section>
+<!-- Section End -->    
+ <!-- 3rd  -->
+  <!-- Section Start -->
+<style>
+    .ingredients-section {
+        width: 100%;
+        background-color: #8C442C; /* Matching brown/terra-cotta theme background */
+        padding: 90px 80px;
+        color: #ffffff;
+        font-family: 'Inter', sans-serif;
+    }
+
+    .ingredients-container {
+        max-width: 1300px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        gap: 70px;
+    }
+
+    /* Top Large Paragraph */
+    .ingredients-intro-text {
+        font-family: 'Playfair Display', serif;
+        font-size: 38px;
+        font-weight: 400;
+        line-height: 1.4;
+        max-width: 1050px;
+        color: #ffffff;
+    }
+
+    /* 3 Column Grid for Ingredients */
+    .ingredients-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 50px 60px;
+    }
+
+    .ingredient-item {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .ingredient-title {
+        font-family: 'Inter', sans-serif;
+        font-size: 16px;
+        font-weight: 600;
+        color: #ffffff;
+        letter-spacing: 0.5px;
+    }
+
+    .ingredient-desc {
+        font-family: 'Inter', sans-serif;
+        font-size: 14px;
+        line-height: 1.6;
+        color: #ffffff;
+        opacity: 0.95;
+    }
+
+    /* Mobile Responsiveness */
+    @media (max-width: 1024px) {
+        .ingredients-grid {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+        }
+        .ingredients-intro-text {
+            font-size: 30px;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .ingredients-section {
+            padding: 50px 20px;
+        }
+        .ingredients-intro-text {
+            font-size: 22px;
+            line-height: 1.5;
+        }
+        .ingredients-grid {
+            grid-template-columns: 1fr;
+            gap: 35px;
+        }
+    }
+</style>
+
+<section class="ingredients-section">
+    <div class="ingredients-container">
+        <!-- Top Intro Paragraph -->
+        <p class="ingredients-intro-text">
+            Every ingredient is considered when being added to our products. It all begins with an idea. Maybe you want to launch a business. Maybe you want to turn a hobby into something more. Or maybe you have a creative project to share with the world. Whatever it is, the way you tell your story online can make all the difference.
+        </p>
+
+        <!-- 6 Grid Items Layout -->
+        <div class="ingredients-grid">
+            <!-- Item 1 -->
+            <div class="ingredient-item">
+                <h3 class="ingredient-title">Pure Essential Oils</h3>
+                <p class="ingredient-desc">Don’t worry about sounding professional. Sound like you. There are over 1.5 billion websites out there do.</p>
+            </div>
+
+            <!-- Item 2 -->
+            <div class="ingredient-item">
+                <h3 class="ingredient-title">Spices</h3>
+                <p class="ingredient-desc">Don’t worry about sounding professional. Sound like you. There are over 1.5 billion websites out there,</p>
+            </div>
+
+            <!-- Item 3 -->
+            <div class="ingredient-item">
+                <h3 class="ingredient-title">Flowers</h3>
+                <p class="ingredient-desc">Be clear, be confident and don't overthink it. The beauty of your story is that it’s going to continue to evolve</p>
+            </div>
+
+            <!-- Item 4 -->
+            <div class="ingredient-item">
+                <h3 class="ingredient-title">Clay & Charcoal</h3>
+                <p class="ingredient-desc">Don’t worry about sounding professional. Sound like you. There are over 1.5 billion websites out there do.</p>
+            </div>
+
+            <!-- Item 5 -->
+            <div class="ingredient-item">
+                <h3 class="ingredient-title">Oils & Butters</h3>
+                <p class="ingredient-desc">Don’t worry about sounding professional. Sound like you. There are over 1.5 billion websites out there do.</p>
+            </div>
+
+            <!-- Item 6 -->
+            <div class="ingredient-item">
+                <h3 class="ingredient-title">Beeswax</h3>
+                <p class="ingredient-desc">Don’t worry about sounding professional. Sound like you. There are over 1.5 billion websites out there do.</p>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Section End -->
+ <!-- footer -->
+    
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alta Loma - Footer Section</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #2D382B; /* Keeps your dark olive green section intact */
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Footer Section */
+        .footer-section {
+            width: 100%;
+            background-color: #EFECE6; /* Explicit light background for footer */
+            padding: 80px 60px;
+            border-top: 1px solid #d4cfc4;
+        }
+
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1.5fr 1fr;
+            gap: 60px;
+            align-items: start;
+        }
+
+        /* Column 1: Image & Instagram Link */
+        .footer-col-left {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .footer-image-link {
+            display: block;
+            width: 100%;
+            max-width: 280px;
+            aspect-ratio: 1 / 1;
+            overflow: hidden;
+            background-color: #e3dfd8;
+            text-decoration: none;
+        }
+
+        .footer-image-link img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+
+        .footer-image-link:hover img {
+            transform: scale(1.02);
+        }
+
+        .footer-instagram-text {
+            font-size: 13px;
+            color: #1a1a1a;
+        }
+
+        .footer-instagram-text a, .footer-col-right a, .squarespace-credit a {
+            color: #1a1a1a;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .footer-instagram-text a:hover, .footer-col-right a:hover, .squarespace-credit a:hover {
+            opacity: 0.6;
+        }
+
+        /* Column 2: Newsletter Signup */
+        .footer-col-middle {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            max-width: 420px;
+        }
+
+        .newsletter-text {
+            font-size: 15px;
+            line-height: 1.5;
+            color: #1a1a1a;
+        }
+
+        .newsletter-form {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .email-input {
+            width: 100%;
+            padding: 16px 20px;
+            background-color: #ffffff;
+            border: 1px solid #d4cfc4;
+            font-size: 14px;
+            font-family: 'Inter', sans-serif;
+            color: #1a1a1a;
+            outline: none;
+        }
+
+        .email-input::placeholder {
+            color: #888888;
+        }
+
+        .sign-up-btn {
+            display: inline-block;
+            align-self: flex-start;
+            padding: 12px 32px;
+            border: 1px solid #1a1a1a;
+            border-radius: 50px;
+            background-color: transparent;
+            color: #1a1a1a;
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .sign-up-btn:hover {
+            background-color: #1a1a1a;
+            color: #EFECE6;
+        }
+
+        /* Column 3: Navigation Links */
+        .footer-col-right {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            align-items: flex-end;
+        }
+
+        .footer-nav-link {
+            font-size: 13px;
+            color: #1a1a1a;
+            text-decoration: none;
+            transition: opacity 0.2s;
+        }
+
+        .footer-nav-link:hover {
+            opacity: 0.6;
+        }
+
+        .squarespace-credit {
+            margin-top: 6px;
+            font-size: 13px;
+            color: #1a1a1a;
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 968px) {
+            .footer-section {
+                padding: 40px 20px;
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .footer-col-right {
+                align-items: flex-start;
+            }
+
+            .footer-image-link {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    
+    <!-- Section Start -->
+    <section class="footer-section">
+        <div class="footer-container">
+            <!-- Left Column: Image & Instagram link -->
+            <div class="footer-col-left">
+                <div class="footer-image-box">
+                    <img src="f image.webp" alt="Product thumbnail">
+                </div>
+                <p class="footer-instagram-text">Follow us on <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a></p>
+            </div>
+
+            <!-- Middle Column: Newsletter Signup Form -->
+            <div class="footer-col-middle">
+                <p class="newsletter-text">Sign up to receive updates and 10% off your first purchase.</p>
+                <form class="newsletter-form" onsubmit="event.preventDefault();">
+                    <input type="email" class="email-input" placeholder="Email Address" required>
+                    <button type="submit" class="sign-up-btn">Sign Up</button>
+                </form>
+            </div>
+
+            <!-- Right Column: Navigation Links & Squarespace Credit -->
+            <div class="footer-col-right">
+                <a href="shop.html" class="footer-nav-link">Shop</a>
+                <a href="journal.html" class="footer-nav-link">Journal</a>
+                <a href="about.html" class="footer-nav-link">About</a>
+                <a href="contact.html" class="footer-nav-link">Contact</a>
+                <p class="squarespace-credit">Made with <a href="https://www.squarespace.com" target="_blank" rel="noopener noreferrer">Squarespace</a></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Section End -->
+
+</body>
+</html>
+</body>
+</html>

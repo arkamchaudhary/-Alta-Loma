@@ -1,0 +1,1219 @@
+<!-- product2 -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alta Loma</title>
+    <!-- Font for Elegant Serif Branding -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Instagram and Cart Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #EFECE6;
+            font-family: 'Inter', sans-serif;
+            color: #1a1a1a;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        header {
+            width: 100%;
+            background-color: #EFECE6;
+            padding: 20px 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        /* Top Row containing Instagram on left and Cart on right */
+        .header-top {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .social-icon {
+            color: #1a1a1a;
+            font-size: 18px;
+            text-decoration: none;
+            transition: opacity 0.2s ease;
+        }
+
+        .social-icon:hover {
+            opacity: 0.7;
+        }
+
+        /* Centered Brand Logo */
+        .brand-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+            color: #1a1a1a;
+            text-decoration: none;
+            margin: 10px 0;
+            text-align: center;
+        }
+
+        /* Cart link on the right */
+        .cart-link {
+            color: #1a1a1a;
+            text-decoration: none;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 400;
+        }
+
+        .cart-link i {
+            font-size: 16px;
+        }
+
+        /* Navigation Links */
+        nav {
+            margin-top: 15px;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 32px;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .nav-links li a {
+            text-decoration: none;
+            color: #1a1a1a;
+            font-size: 12px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            font-weight: 500;
+            position: relative;
+            padding-bottom: 4px;
+        }
+
+        /* Active link indicator style */
+        .nav-links li a.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background-color: #1a1a1a;
+        }
+
+        .nav-links li a:not(.active):hover {
+            opacity: 0.6;
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            header {
+                padding: 15px 20px;
+            }
+
+            .brand-logo {
+                font-size: 28px;
+            }
+
+            .nav-links {
+                gap: 20px;
+                flex-wrap: wrap;
+            }
+
+            .nav-links li a {
+                font-size: 11px;
+                letter-spacing: 1px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <!-- Top bar with Instagram anchor tag and Cart -->
+        <div class="header-top">
+            <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Instagram">
+                <i class="fab fa-instagram"></i>
+            </a>
+            
+            <a href="#cart" class="cart-link" aria-label="Cart">
+                <i class="fas fa-shopping-cart"></i> 0
+            </a>
+        </div>
+
+        <!-- Centered Logo -->
+        <a href="#" class="brand-logo">Alta Loma</a>
+
+        <!-- Navigation Menu -->
+        <nav>
+            <ul class="nav-links">
+                <li><a href="shop.html">Shop</a></li>
+                <li><a href="journal.html">Journal</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- product 2 -->
+     <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alta Loma - Sage and Cedarwood</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #EFECE6;
+            font-family: 'Inter', sans-serif;
+            color: #1a1a1a;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Product Detail Section */
+        .product-detail-section {
+            max-width: 1300px;
+            margin: 60px auto;
+            padding: 0 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 80px;
+        }
+
+        .product-detail-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .product-main-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 60px;
+            font-weight: 400;
+            line-height: 1.1;
+            color: #1a1a1a;
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+        }
+
+        .product-main-price {
+            font-size: 18px;
+            font-weight: 500;
+            color: #1a1a1a;
+            margin-bottom: 20px;
+        }
+
+        .product-main-desc {
+            font-size: 15px;
+            line-height: 1.6;
+            color: #333333;
+            margin-bottom: 35px;
+        }
+
+        /* Product Actions (Quantity Selector + Add to Cart) */
+        .product-actions {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+            width: 100%;
+            max-width: 450px;
+        }
+
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            border: 1px solid #1a1a1a;
+            border-radius: 50px;
+            padding: 10px 18px;
+            background: transparent;
+            width: 120px;
+            justify-content: space-between;
+        }
+
+        .qty-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            color: #1a1a1a;
+        }
+
+        .qty-input {
+            width: 35px;
+            text-align: center;
+            border: none;
+            background: transparent;
+            font-size: 15px;
+            font-family: 'Inter', sans-serif;
+            color: #1a1a1a;
+            outline: none;
+        }
+
+        .qty-input::-webkit-inner-spin-button, 
+        .qty-input::-webkit-outer-spin-button { 
+            -webkit-appearance: none; 
+            margin: 0; 
+        }
+
+        .add-to-cart-btn {
+            flex: 1;
+            padding: 14px 24px;
+            border: 1px solid #1a1a1a;
+            border-radius: 50px;
+            background-color: transparent;
+            color: #1a1a1a;
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .add-to-cart-btn:hover {
+            background-color: #1a1a1a;
+            color: #EFECE6;
+        }
+
+        .product-image-box {
+            flex: 1;
+            max-width: 600px;
+            aspect-ratio: 1 / 1;
+            overflow: hidden;
+            background-color: #e2ddd5;
+            cursor: pointer;
+        }
+
+        .product-image-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .product-image-box:hover img {
+            transform: scale(1.02);
+        }
+
+        /* Notification Toast Modal (Top Right) */
+        .cart-toast {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            width: 380px;
+            background-color: #7A3B23;
+            color: #fff;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            display: none;
+            z-index: 1000;
+            animation: slideIn 0.3s ease forwards;
+        }
+
+        .cart-toast.active {
+            display: block;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .toast-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .toast-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .toast-close {
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .toast-body {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            gap: 15px;
+        }
+
+        .toast-product-info {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .toast-img {
+            width: 50px;
+            height: 50px;
+            object-fit: cover;
+        }
+
+        .toast-details h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 14px;
+            font-weight: 400;
+            margin-bottom: 4px;
+        }
+
+        .toast-details p {
+            font-size: 12px;
+            opacity: 0.9;
+        }
+
+        .toast-price {
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .toast-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .toast-btn-view {
+            flex: 1;
+            padding: 10px;
+            background: transparent;
+            border: 1px solid #fff;
+            color: #fff;
+            text-align: center;
+            text-decoration: none;
+            font-size: 11px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-weight: 500;
+            transition: background 0.2s;
+            cursor: pointer;
+        }
+
+        .toast-btn-view:hover {
+            background: rgba(255,255,255,0.1);
+        }
+
+        .toast-btn-checkout {
+            flex: 1;
+            padding: 10px;
+            background: #fff;
+            border: 1px solid #fff;
+            color: #7A3B23;
+            text-align: center;
+            text-decoration: none;
+            font-size: 11px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-weight: 600;
+            transition: background 0.2s;
+            cursor: pointer;
+        }
+
+        .toast-btn-checkout:hover {
+            background: #f0f0f0;
+        }
+
+        /* Cart Drawer / View Cart Modal Sidebar */
+        .cart-drawer-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            justify-content: flex-end;
+            z-index: 3000;
+        }
+
+        .cart-drawer-overlay.active {
+            display: flex;
+        }
+
+        .cart-drawer {
+            width: 400px;
+            max-width: 100%;
+            height: 100%;
+            background: #EFECE6;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: -5px 0 25px rgba(0,0,0,0.15);
+            animation: slideLeft 0.3s ease forwards;
+        }
+
+        @keyframes slideLeft {
+            from { transform: translateX(100%); }
+            to { transform: translateX(0); }
+        }
+
+        .drawer-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #d4cfc4;
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+
+        .drawer-header h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+        }
+
+        .drawer-close {
+            background: none;
+            border: none;
+            font-size: 22px;
+            cursor: pointer;
+        }
+
+        .drawer-body {
+            flex: 1;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .drawer-item {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            border-bottom: 1px solid #e3dfd8;
+            padding-bottom: 15px;
+        }
+
+        .drawer-item img {
+            width: 70px;
+            height: 70px;
+            object-fit: cover;
+        }
+
+        .drawer-item-info h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 16px;
+            margin-bottom: 4px;
+        }
+
+        .drawer-item-info p {
+            font-size: 13px;
+            color: #555;
+        }
+
+        .drawer-footer {
+            border-top: 1px solid #d4cfc4;
+            padding-top: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .drawer-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .drawer-checkout-btn {
+            width: 100%;
+            padding: 14px;
+            background: #1a1a1a;
+            color: #fff;
+            border: none;
+            text-align: center;
+            text-transform: uppercase;
+            font-size: 12px;
+            letter-spacing: 1.5px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .drawer-checkout-btn:hover {
+            opacity: 0.9;
+        }
+
+        /* Detailed View Modal (When clicking image) */
+        .detail-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            padding: 20px;
+        }
+
+        .detail-modal.active {
+            display: flex;
+        }
+
+        .detail-modal-content {
+            background: #EFECE6;
+            max-width: 900px;
+            width: 100%;
+            padding: 40px;
+            position: relative;
+            display: flex;
+            gap: 40px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+
+        .detail-modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #1a1a1a;
+        }
+
+        .detail-modal-img {
+            width: 50%;
+            aspect-ratio: 1/1;
+            object-fit: cover;
+        }
+
+        .detail-modal-info {
+            width: 50%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .detail-modal-info h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            margin-bottom: 12px;
+        }
+
+        .detail-modal-info p {
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            color: #444;
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 968px) {
+            .product-detail-section {
+                flex-direction: column;
+                padding: 0 20px;
+                margin: 40px auto;
+                gap: 40px;
+            }
+
+            .product-image-box {
+                width: 100%;
+                max-width: 100%;
+                order: -1;
+            }
+
+            .product-main-title {
+                font-size: 42px;
+            }
+
+            .cart-toast {
+                width: calc(100% - 40px);
+                right: 20px;
+                left: 20px;
+            }
+
+            .detail-modal-content {
+                flex-direction: column;
+                padding: 30px 20px;
+                max-height: 90vh;
+                overflow-y: auto;
+            }
+
+            .detail-modal-img, .detail-modal-info {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Product Detail Section -->
+    <section class="product-detail-section" id="productSection" data-name="Sage and Cedarwood" data-price="12.00" data-img="https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80">
+        <div class="product-detail-content">
+            <h1 class="product-main-title">Sage and<br>Cedarwood</h1>
+            <div class="product-main-price">$12.00</div>
+            <p class="product-main-desc">It all begins with an idea. Maybe you want to launch a business. Maybe you want to turn a hobby into something more.</p>
+            
+            <div class="product-actions">
+                <div class="quantity-selector">
+                    <button class="qty-btn minus" type="button">-</button>
+                    <input type="number" class="qty-input" value="1" min="1" max="10">
+                    <button class="qty-btn plus" type="button">+</button>
+                </div>
+                <button class="add-to-cart-btn" type="button">Add to Cart</button>
+            </div>
+        </div>
+
+        <div class="product-image-box" id="openDetailModal">
+            <img src="h1.webp" alt="Sage and Cedarwood soap">
+        </div>
+    </section>
+
+    <!-- Full Details Modal -->
+    <div class="detail-modal" id="detailModal">
+        <div class="detail-modal-content">
+            <button class="detail-modal-close" id="closeDetailModal">&times;</button>
+            <img src="h1.webp" alt="Sage and Cedarwood soap" class="detail-modal-img">
+            <div class="detail-modal-info">
+                <h2>Sage and Cedarwood</h2>
+                <p><strong>Price:</strong> $12.00</p>
+                <p><strong>Description:</strong> Handcrafted natural soap formulated with organic sage extracts and rich cedarwood essential oils. Designed to gently cleanse and revitalize your skin while keeping it deeply moisturized.</p>
+                <p><strong>Ingredients:</strong> Saponified oils of Olive, Coconut, and Shea Butter, Organic Sage Leaves, Cedarwood Essential Oil.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Added to Cart Toast Notification -->
+    <div class="cart-toast" id="cartToast">
+        <div class="toast-header">
+            <span class="toast-title">Added to cart!</span>
+            <button class="toast-close" id="toastClose">&times;</button>
+        </div>
+        <div class="toast-body">
+            <div class="toast-product-info">
+                <img src="" alt="" class="toast-img" id="toastImg">
+                <div class="toast-details">
+                    <h4 id="toastName">Product Name</h4>
+                    <p id="toastQty">1x</p>
+                </div>
+            </div>
+            <div class="toast-price" id="toastPrice">$12.00</div>
+        </div>
+        <div class="toast-buttons">
+            <button class="toast-btn-view" id="toastViewCart">View Cart (1)</button>
+            <button class="toast-btn-checkout">Checkout</button>
+        </div>
+    </div>
+
+    <!-- Cart Drawer Sidebar -->
+    <div class="cart-drawer-overlay" id="cartDrawerOverlay">
+        <div class="cart-drawer">
+            <div class="drawer-header">
+                <h3>Your Cart</h3>
+                <button class="drawer-close" id="drawerClose">&times;</button>
+            </div>
+            <div class="drawer-body" id="drawerBody">
+                <!-- Cart items populated dynamically -->
+            </div>
+            <div class="drawer-footer">
+                <div class="drawer-total">
+                    <span>Subtotal</span>
+                    <span id="drawerSubtotal">$12.00</span>
+                </div>
+                <button class="drawer-checkout-btn">Proceed to Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const section = document.getElementById('productSection');
+        const minusBtn = section.querySelector('.minus');
+        const plusBtn = section.querySelector('.plus');
+        const qtyInput = section.querySelector('.qty-input');
+        const addToCartBtn = section.querySelector('.add-to-cart-btn');
+
+        let cartItem = {
+            name: "Sage and Cedarwood",
+            price: 12.00,
+            qty: 0,
+            img: "h1.webp"
+        };
+
+        // Quantity controls (max 10)
+        minusBtn.addEventListener('click', () => {
+            let val = parseInt(qtyInput.value);
+            if (val > 1) qtyInput.value = val - 1;
+        });
+
+        plusBtn.addEventListener('click', () => {
+            let val = parseInt(qtyInput.value);
+            if (val < 10) qtyInput.value = val + 1;
+        });
+
+        qtyInput.addEventListener('input', () => {
+            let val = parseInt(qtyInput.value);
+            if (val > 10) qtyInput.value = 10;
+            if (val < 1 || isNaN(val)) qtyInput.value = 1;
+        });
+
+        // Add to Cart action
+        addToCartBtn.addEventListener('click', () => {
+            const addedQty = parseInt(qtyInput.value);
+            cartItem.qty += addedQty;
+
+            const totalFormatted = '$' + (cartItem.price * addedQty).toFixed(2);
+
+            // Populate Toast
+            document.getElementById('toastName').textContent = cartItem.name;
+            document.getElementById('toastQty').textContent = addedQty + 'x';
+            document.getElementById('toastPrice').textContent = totalFormatted;
+            document.getElementById('toastImg').src = cartItem.img;
+            document.getElementById('toastViewCart').textContent = `View Cart (${cartItem.qty})`;
+
+            // Show Toast
+            const toast = document.getElementById('cartToast');
+            toast.classList.add('active');
+
+            clearTimeout(window.toastTimer);
+            window.toastTimer = setTimeout(() => {
+                toast.classList.remove('active');
+            }, 4000);
+        });
+
+        document.getElementById('toastClose').addEventListener('click', () => {
+            document.getElementById('cartToast').classList.remove('active');
+        });
+
+        // Open Cart Drawer function
+        function openCartDrawer() {
+            document.getElementById('cartToast').classList.remove('active');
+            const drawerOverlay = document.getElementById('cartDrawerOverlay');
+            const drawerBody = document.getElementById('drawerBody');
+            const drawerSubtotal = document.getElementById('drawerSubtotal');
+
+            drawerBody.innerHTML = `
+                <div class="drawer-item">
+                    <img src="${cartItem.img}" alt="${cartItem.name}">
+                    <div class="drawer-item-info">
+                        <h4>${cartItem.name}</h4>
+                        <p>Qty: ${cartItem.qty}</p>
+                        <p>$${(cartItem.price * cartItem.qty).toFixed(2)}</p>
+                    </div>
+                </div>
+            `;
+            drawerSubtotal.textContent = '$' + (cartItem.price * cartItem.qty).toFixed(2);
+            drawerOverlay.classList.add('active');
+        }
+
+        document.getElementById('toastViewCart').addEventListener('click', openCartDrawer);
+
+        document.getElementById('drawerClose').addEventListener('click', () => {
+            document.getElementById('cartDrawerOverlay').classList.remove('active');
+        });
+
+        document.getElementById('cartDrawerOverlay').addEventListener('click', (e) => {
+            if (e.target === document.getElementById('cartDrawerOverlay')) {
+                document.getElementById('cartDrawerOverlay').classList.remove('active');
+            }
+        });
+
+        // Detailed view modal triggers
+        const detailModal = document.getElementById('detailModal');
+        const openModalBox = document.getElementById('openDetailModal');
+        const closeModalBtn = document.getElementById('closeDetailModal');
+
+        openModalBox.addEventListener('click', () => {
+            detailModal.classList.add('active');
+        });
+
+        closeModalBtn.addEventListener('click', () => {
+            detailModal.classList.remove('active');
+        });
+
+        window.addEventListener('click', (e) => {
+            if (e.target === detailModal) {
+                detailModal.classList.remove('active');
+            }
+        });
+    </script>
+<!-- 2 -->
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sage Essential Oil</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #EFECE6;
+            font-family: 'Inter', sans-serif;
+            color: #1a1a1a;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Ingredients Info Section */
+        .ingredients-section {
+            width: 100%;
+            max-width: 1300px;
+            margin: 60px auto;
+            padding: 0 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 80px;
+        }
+
+        .ingredients-image-box {
+            flex: 1;
+            max-width: 600px;
+            aspect-ratio: 1 / 1;
+            overflow: hidden;
+            background-color: #e2ddd5;
+        }
+
+        .ingredients-image-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .ingredients-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .ingredients-title {
+            font-family: 'Inter', sans-serif;
+            font-size: 32px;
+            font-weight: 400;
+            line-height: 1.35;
+            color: #1a1a1a;
+            margin-bottom: 35px;
+            letter-spacing: -0.3px;
+        }
+
+        .ingredients-subtitle {
+            font-family: 'Inter', sans-serif;
+            font-size: 11px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 12px;
+        }
+
+        .ingredients-list {
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            line-height: 1.6;
+            color: #333333;
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 968px) {
+            .ingredients-section {
+                flex-direction: column;
+                padding: 0 20px;
+                margin: 40px auto;
+                gap: 40px;
+            }
+
+            .ingredients-image-box {
+                width: 100%;
+                max-width: 100%;
+            }
+
+            .ingredients-title {
+                font-size: 26px;
+                margin-bottom: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Section Start -->
+    <section class="ingredients-section">
+        <div class="ingredients-image-box">
+            <img src="t.webp" alt="Sage Leaf">
+        </div>
+        <div class="ingredients-content">
+            <h2 class="ingredients-title">Cypress essential oil is known to promote the beauty of your story is that it’s going to continue to evolve and your site can evolve with it.</h2>
+            <h3 class="ingredients-subtitle">FULL INGREDIENTS</h3>
+            <p class="ingredients-list">Olive oil, coconut oil, shea butter, cocoa butter, sweet almond oil, bentonite clay, clary sage essential oil, cedarwood essential oil</p>
+        </div>
+    </section>
+    <!-- Section End -->
+<!-- footer -->
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head> -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alta Loma - Footer</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #EFECE6;
+            font-family: 'Inter', sans-serif;
+            color: #1a1a1a;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Footer Section */
+        .footer-section {
+            width: 100%;
+            background-color: #EFECE6;
+            padding: 80px 60px;
+            border-top: 1px solid #d4cfc4;
+        }
+
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1.5fr 1fr;
+            gap: 60px;
+            align-items: start;
+        }
+
+        /* Column 1: Image & Instagram Link */
+        .footer-col-left {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .footer-image-box {
+            width: 100%;
+            max-width: 280px;
+            aspect-ratio: 1 / 1;
+            overflow: hidden;
+            background-color: #e3dfd8;
+        }
+
+        .footer-image-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .footer-instagram-text {
+            font-size: 13px;
+            color: #1a1a1a;
+        }
+
+        .footer-instagram-text a {
+            color: #1a1a1a;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            font-weight: 500;
+        }
+
+        .footer-instagram-text a:hover {
+            opacity: 0.6;
+        }
+
+        /* Column 2: Newsletter Signup */
+        .footer-col-middle {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            max-width: 420px;
+        }
+
+        .newsletter-text {
+            font-size: 15px;
+            line-height: 1.5;
+            color: #1a1a1a;
+        }
+
+        .newsletter-form {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .email-input {
+            width: 100%;
+            padding: 16px 20px;
+            background-color: #ffffff;
+            border: 1px solid #d4cfc4;
+            font-size: 14px;
+            font-family: 'Inter', sans-serif;
+            color: #1a1a1a;
+            outline: none;
+        }
+
+        .email-input::placeholder {
+            color: #888888;
+        }
+
+        .sign-up-btn {
+            display: inline-block;
+            align-self: flex-start;
+            padding: 12px 32px;
+            border: 1px solid #1a1a1a;
+            border-radius: 50px;
+            background-color: transparent;
+            color: #1a1a1a;
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .sign-up-btn:hover {
+            background-color: #1a1a1a;
+            color: #EFECE6;
+        }
+
+        /* Column 3: Navigation Links */
+        .footer-col-right {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            align-items: flex-end;
+        }
+
+        .footer-nav-link {
+            font-size: 13px;
+            color: #1a1a1a;
+            text-decoration: none;
+            transition: opacity 0.2s;
+        }
+
+        .footer-nav-link:hover {
+            opacity: 0.6;
+        }
+
+        .squarespace-credit {
+            margin-top: 6px;
+            font-size: 13px;
+            color: #1a1a1a;
+        }
+
+        .squarespace-credit a {
+            color: #1a1a1a;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .squarespace-credit a:hover {
+            opacity: 0.6;
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 968px) {
+            .footer-section {
+                padding: 40px 20px;
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .footer-col-right {
+                align-items: flex-start;
+            }
+
+            .footer-image-box {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Section Start -->
+    <section class="footer-section">
+        <div class="footer-container">
+            <!-- Left Column: Image & Instagram link -->
+            <div class="footer-col-left">
+                <div class="footer-image-box">
+                    <img src="f image.webp" alt="Product thumbnail">
+                </div>
+                <p class="footer-instagram-text">Follow us on <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a></p>
+            </div>
+
+            <!-- Middle Column: Newsletter Signup Form -->
+            <div class="footer-col-middle">
+                <p class="newsletter-text">Sign up to receive updates and 10% off your first purchase.</p>
+                <form class="newsletter-form" onsubmit="event.preventDefault();">
+                    <input type="email" class="email-input" placeholder="Email Address" required>
+                    <button type="submit" class="sign-up-btn">Sign Up</button>
+                </form>
+            </div>
+
+            <!-- Right Column: Navigation Links & Squarespace Credit -->
+            <div class="footer-col-right">
+                <a href="shop.html" class="footer-nav-link">Shop</a>
+                <a href="journal.html" class="footer-nav-link">Journal</a>
+                <a href="about.html" class="footer-nav-link">About</a>
+                <a href="contact.html" class="footer-nav-link">Contact</a>
+                
+                <p class="squarespace-credit">Made with <a href="https://www.squarespace.com" target="_blank" rel="noopener noreferrer">Squarespace</a></p>
+            </div>
+        </div>
+    </section>
+    <!-- Section End -->
+
+</body>
+</html>
+</body>
+</html>
+
+</body>
+</html>

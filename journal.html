@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alta Loma - Journal</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #2D382B; /* Dark olive green background matching the screenshot */
+            font-family: 'Inter', sans-serif;
+            color: #ffffff;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Dark Theme Header Section */
+        header {
+            width: 100%;
+            background-color: #2D382B;
+            padding: 20px 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .header-top {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .social-icon, .cart-link {
+            color: #ffffff;
+            font-size: 18px;
+            text-decoration: none;
+            transition: opacity 0.2s ease;
+        }
+
+        .social-icon:hover, .cart-link:hover {
+            opacity: 0.7;
+        }
+
+        .cart-link {
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .cart-link i {
+            font-size: 16px;
+        }
+
+        /* Centered Brand Logo in White */
+        .brand-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+            color: #ffffff;
+            text-decoration: none;
+            margin: 10px 0;
+            text-align: center;
+        }
+
+        /* Navigation Links */
+        nav {
+            margin-top: 15px;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 32px;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .nav-links li a {
+            text-decoration: none;
+            color: #ffffff;
+            font-size: 12px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            font-weight: 500;
+            position: relative;
+            padding-bottom: 4px;
+        }
+
+        /* Active Link Indicator Style (Journal is active with white bottom line) */
+        .nav-links li a.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background-color: #ffffff;
+        }
+
+        .nav-links li a:not(.active):hover {
+            opacity: 0.6;
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            header {
+                padding: 15px 20px;
+            }
+
+            .brand-logo {
+                font-size: 28px;
+            }
+
+            .nav-links {
+                gap: 20px;
+                flex-wrap: wrap;
+            }
+
+            .nav-links li a {
+                font-size: 11px;
+                letter-spacing: 1px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header>
+        <div class="header-top">
+            <a href="https://www.instagram.com/squarespace?igsh=MWtzOWJuejkzY2IxNQ==" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Instagram">
+                <i class="fab fa-instagram"></i>
+            </a>
+            
+            <a href="#cart" class="cart-link" aria-label="Cart">
+                <i class="fas fa-shopping-cart"></i> 
+            </a>
+        </div>
+
+        <a href="#" class="brand-logo">Alta Loma</a>
+
+        <nav>
+            <ul class="nav-links">
+                <li><a href="shop.html">Shop</a></li>
+                <li><a href="journal.html">Journal</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+    <!-- header end  -->
+   <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alta Loma - Journal Sections</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #2D382B; /* Dark olive green background */
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Container to keep sections structured */
+        .journal-container-wrapper {
+            width: 100%;
+            background-color: #2D382B;
+        }
+
+        /* Journal Row Section */
+        .journal-row-section {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 80px 100px;
+            gap: 60px;
+        }
+
+        /* Inverted row layout so image switches sides */
+        .journal-row-section.inverted {
+            flex-direction: row-reverse;
+        }
+
+        /* Clickable image link wrapper */
+        .journal-image-link {
+            flex: 1;
+            width: 100%;
+            max-width: 580px;
+            aspect-ratio: 1 / 1;
+            display: block;
+            text-decoration: none;
+            overflow: hidden;
+            background-color: #3b4639;
+        }
+
+        .journal-image-container {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .journal-image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.4s ease;
+        }
+
+        .journal-image-link:hover .journal-image-container img {
+            transform: scale(1.02);
+        }
+
+        .journal-text-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            color: #ffffff;
+            padding: 0 20px;
+        }
+
+        .journal-date {
+            font-family: 'Inter', sans-serif;
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: 1px;
+            color: #ffffff;
+            margin-bottom: 16px;
+            opacity: 0.9;
+        }
+
+        .journal-heading {
+            font-family: 'Playfair Display', serif;
+            font-size: 56px;
+            font-weight: 400;
+            line-height: 1.15;
+            margin-bottom: 24px;
+            letter-spacing: -1px;
+            color: #ffffff;
+            text-decoration: none;
+        }
+
+        .journal-heading:hover {
+            opacity: 0.8;
+        }
+
+        .journal-desc {
+            font-family: 'Inter', sans-serif;
+            font-size: 15px;
+            line-height: 1.6;
+            color: #ffffff;
+            font-weight: 400;
+            max-width: 480px;
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 968px) {
+            .journal-row-section, 
+            .journal-row-section.inverted {
+                flex-direction: column;
+                padding: 40px 20px;
+                text-align: left;
+                gap: 40px;
+            }
+
+            .journal-text-content {
+                padding: 0;
+                width: 100%;
+            }
+
+            .journal-image-link {
+                width: 100%;
+                max-width: 100%;
+            }
+
+            .journal-heading {
+                font-size: 38px;
+                margin-bottom: 20px;
+            }
+
+            .journal-desc {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="journal-container-wrapper">
+        <!-- Section 1: Image on Left, Text on Right -->
+        <section class="journal-row-section">
+            <a href="jo1.html" class="journal-image-link" aria-label="View My soap making process">
+                <div class="journal-image-container">
+                    <img src="collab.webp" alt="Soap making process">
+                </div>
+            </a>
+            <div class="journal-text-content">
+                <span class="journal-date">7/31/20</span>
+                <a href="soap-process.html" style="text-decoration: none;"><h2 class="journal-heading">My soap making process</h2></a>
+                <p class="journal-desc">It all begins with an idea. Maybe you want to launch a business. Maybe you want to turn a hobby into something more.</p>
+            </div>
+        </section>
+
+        <!-- Section 2: Text on Left, Image on Right -->
+        <section class="journal-row-section inverted">
+            <a href="jo2.html" class="journal-image-link" aria-label="View Rose Geranium Facial Serum">
+                <div class="journal-image-container">
+                    <img src="s4.webp" alt="Rose Geranium Facial Serum">
+                </div>
+            </a>
+            <div class="journal-text-content">
+                <span class="journal-date">6/24/20</span>
+                <a href="rose-serum.html" style="text-decoration: none;"><h2 class="journal-heading">Introducing our new<br>Rose Geranium Facial<br>Serum</h2></a>
+                <p class="journal-desc">It all begins with an idea. Maybe you want to launch a business. Maybe you want to turn a hobby into something more.</p>
+            </div>
+        </section>
+    </div>
+<div class="journal-container-wrapper">
+        <!-- Section 3: Image on Left, Text on Right -->
+        <section class="journal-row-section">
+            <a href="jo3.html" class="journal-image-link" aria-label="View My soap making process">
+                <div class="journal-image-container">
+                    <img src="4.webp" alt="Soap making process">
+                </div>
+            </a>
+            <div class="journal-text-content">
+                <span class="journal-date">7/31/20</span>
+                <a href="soap-process.html" style="text-decoration: none;"><h2 class="journal-heading">DIY hand sanitizer</h2></a>
+                <p class="journal-desc">It all begins with an idea. Maybe you want to launch a business. Maybe you want to turn a hobby into something more.</p>
+            </div>
+        </section>
+
+        <!-- Section 4: Text on Left, Image on Right -->
+        <section class="journal-row-section inverted">
+            <a href="jo4.html" class="journal-image-link" aria-label="View Rose Geranium Facial Serum">
+                <div class="journal-image-container">
+                    <img src="p.webp" alt="Rose Geranium Facial Serum">
+                </div>
+            </a>
+            <div class="journal-text-content">
+                <span class="journal-date">6/24/20</span>
+                <a href="rose-serum.html" style="text-decoration: none;"><h2 class="journal-heading">The power of sage</h2></a>
+                <p class="journal-desc">It all begins with an idea. Maybe you want to launch a business. Maybe you want to turn a hobby into something more.</p>
+            </div>
+        </section>
+    </div>
+
+    <!-- 4 box end  -->
+<!-- footer -->
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head> -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alta Loma - Footer</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #EFECE6;
+            font-family: 'Inter', sans-serif;
+            color: #1a1a1a;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Footer Section */
+        .footer-section {
+            width: 100%;
+            background-color: #EFECE6;
+            padding: 80px 60px;
+            border-top: 1px solid #d4cfc4;
+        }
+
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1.5fr 1fr;
+            gap: 60px;
+            align-items: start;
+        }
+
+        /* Column 1: Image & Instagram Link */
+        .footer-col-left {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .footer-image-box {
+            width: 100%;
+            max-width: 280px;
+            aspect-ratio: 1 / 1;
+            overflow: hidden;
+            background-color: #e3dfd8;
+        }
+
+        .footer-image-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .footer-instagram-text {
+            font-size: 13px;
+            color: #1a1a1a;
+        }
+
+        .footer-instagram-text a {
+            color: #1a1a1a;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            font-weight: 500;
+        }
+
+        .footer-instagram-text a:hover {
+            opacity: 0.6;
+        }
+
+        /* Column 2: Newsletter Signup */
+        .footer-col-middle {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            max-width: 420px;
+        }
+
+        .newsletter-text {
+            font-size: 15px;
+            line-height: 1.5;
+            color: #1a1a1a;
+        }
+
+        .newsletter-form {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .email-input {
+            width: 100%;
+            padding: 16px 20px;
+            background-color: #ffffff;
+            border: 1px solid #d4cfc4;
+            font-size: 14px;
+            font-family: 'Inter', sans-serif;
+            color: #1a1a1a;
+            outline: none;
+        }
+
+        .email-input::placeholder {
+            color: #888888;
+        }
+
+        .sign-up-btn {
+            display: inline-block;
+            align-self: flex-start;
+            padding: 12px 32px;
+            border: 1px solid #1a1a1a;
+            border-radius: 50px;
+            background-color: transparent;
+            color: #1a1a1a;
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .sign-up-btn:hover {
+            background-color: #1a1a1a;
+            color: #EFECE6;
+        }
+
+        /* Column 3: Navigation Links */
+        .footer-col-right {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            align-items: flex-end;
+        }
+
+        .footer-nav-link {
+            font-size: 13px;
+            color: #1a1a1a;
+            text-decoration: none;
+            transition: opacity 0.2s;
+        }
+
+        .footer-nav-link:hover {
+            opacity: 0.6;
+        }
+
+        .squarespace-credit {
+            margin-top: 6px;
+            font-size: 13px;
+            color: #1a1a1a;
+        }
+
+        .squarespace-credit a {
+            color: #1a1a1a;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .squarespace-credit a:hover {
+            opacity: 0.6;
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 968px) {
+            .footer-section {
+                padding: 40px 20px;
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .footer-col-right {
+                align-items: flex-start;
+            }
+
+            .footer-image-box {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Section Start -->
+    <section class="footer-section">
+        <div class="footer-container">
+            <!-- Left Column: Image & Instagram link -->
+            <div class="footer-col-left">
+                <div class="footer-image-box">
+                    <img src="f image.webp" alt="Product thumbnail">
+                </div>
+                <p class="footer-instagram-text">Follow us on <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a></p>
+            </div>
+
+            <!-- Middle Column: Newsletter Signup Form -->
+            <div class="footer-col-middle">
+                <p class="newsletter-text">Sign up to receive updates and 10% off your first purchase.</p>
+                <form class="newsletter-form" onsubmit="event.preventDefault();">
+                    <input type="email" class="email-input" placeholder="Email Address" required>
+                    <button type="submit" class="sign-up-btn">Sign Up</button>
+                </form>
+            </div>
+
+            <!-- Right Column: Navigation Links & Squarespace Credit -->
+            <div class="footer-col-right">
+                <a href="shop.html" class="footer-nav-link">Shop</a>
+                <a href="journal.html" class="footer-nav-link">Journal</a>
+                <a href="about.html" class="footer-nav-link">About</a>
+                <a href="contact.html" class="footer-nav-link">Contact</a>
+           
+                <p class="squarespace-credit">Made with <a href="https://www.squarespace.com" target="_blank" rel="noopener noreferrer">Squarespace</a></p>
+            </div>
+        </div>
+    </section>
+    <!-- Section End -->
+
+</body>
+</html>
+</body>
+</html>
+</body>
+</html>

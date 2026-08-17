@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alta Loma</title>
+    <!-- Font for Elegant Serif Branding -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Instagram and Cart Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #EFECE6;
+            font-family: 'Inter', sans-serif;
+            color: #1a1a1a;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        header {
+            width: 100%;
+            background-color: #EFECE6;
+            padding: 20px 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        /* Top Row containing Instagram on left and Cart on right */
+        .header-top {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .social-icon {
+            color: #1a1a1a;
+            font-size: 18px;
+            text-decoration: none;
+            transition: opacity 0.2s ease;
+        }
+
+        .social-icon:hover {
+            opacity: 0.7;
+        }
+
+        /* Centered Brand Logo */
+        .brand-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+            color: #1a1a1a;
+            text-decoration: none;
+            margin: 10px 0;
+            text-align: center;
+        }
+
+        /* Cart link on the right */
+        .cart-link {
+            color: #1a1a1a;
+            text-decoration: none;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 400;
+        }
+
+        .cart-link i {
+            font-size: 16px;
+        }
+
+        /* Navigation Links */
+        nav {
+            margin-top: 15px;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 32px;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .nav-links li a {
+            text-decoration: none;
+            color: #1a1a1a;
+            font-size: 12px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            font-weight: 500;
+            position: relative;
+            padding-bottom: 4px;
+        }
+
+        /* Active link indicator style */
+        .nav-links li a.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background-color: #1a1a1a;
+        }
+
+        .nav-links li a:not(.active):hover {
+            opacity: 0.6;
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            header {
+                padding: 15px 20px;
+            }
+
+            .brand-logo {
+                font-size: 28px;
+            }
+
+            .nav-links {
+                gap: 20px;
+                flex-wrap: wrap;
+            }
+
+            .nav-links li a {
+                font-size: 11px;
+                letter-spacing: 1px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <!-- Top bar with Instagram anchor tag and Cart -->
+        <div class="header-top">
+            <a href="https://www.instagram.com/squarespace?igsh=MWtzOWJuejkzY2IxNQ==" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Instagram">
+                <i class="fab fa-instagram"></i>
+            </a>
+            
+            <a href="#cart" class="cart-link" aria-label="Cart">
+                <i class="fas fa-shopping-cart"></i> 0
+            </a>
+        </div>
+
+        <!-- Centered Logo -->
+        <a href="#" class="brand-logo">Alta Loma</a>
+
+        <!-- Navigation Menu -->
+        <nav>
+            <ul class="nav-links">
+                <li><a href="shop.html">Shop</a></li>
+                <li><a href="journal.html">Journal</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+<!-- 2nd  -->
+    <!-- <!DOCTYPE html>
+<html lang="en">
+<head> -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alta Loma - Shop All</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #EFECE6;
+            font-family: 'Inter', sans-serif;
+            color: #1a1a1a;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Product Section Styles (8 Products Grid) */
+        .product-section {
+            max-width: 1400px;
+            margin: 60px auto;
+            padding: 0 40px;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 60px 40px;
+        }
+
+        .product-card {
+            display: flex;
+            flex-direction: column;
+            text-decoration: none;
+            color: inherit;
+            cursor: pointer;
+            align-items: center;
+        }
+
+        .product-image-container {
+            width: 75%;
+            aspect-ratio: 1 / 1;
+            overflow: hidden;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Distinct Backgrounds matching the aesthetic */
+        .bg-product-1 { background-color: #e2ddd5; }
+        .bg-product-2 { background-color: #f3efe6; }
+        .bg-product-3 { background-color: #ded9cd; }
+        .bg-product-4 { background-color: #ece6dc; }
+        .bg-product-5 { background-color: #e5e0d8; }
+        .bg-product-6 { background-color: #f0ebe1; }
+        .bg-product-7 { background-color: #dcd6cb; }
+        .bg-product-8 { background-color: #eae4da; }
+
+        .product-image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .product-card:hover .product-image-container img {
+            transform: scale(1.02);
+        }
+
+        .product-info {
+            text-align: center;
+        }
+
+        .product-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            font-weight: 400;
+            margin-bottom: 8px;
+            color: #1a1a1a;
+        }
+
+        .product-price {
+            font-size: 14px;
+            color: #333;
+            letter-spacing: 0.5px;
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            .product-section {
+                padding: 0 20px;
+                margin: 40px auto;
+            }
+
+            .product-grid {
+                grid-template-columns: 1fr;
+                gap: 50px;
+            }
+
+            .product-image-container {
+                width: 85%;
+            }
+
+            .product-title {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Section Start -->
+    <section class="product-section">
+        <div class="product-grid">
+            <!-- Product 1 -->
+            <a href="product1.html" class="product-card">
+                <div class="product-image-container bg-product-1">
+                    <img src="h1.webp" alt="Sage and Cedarwood">
+                </div>
+                <div class="product-info">
+                    <h2 class="product-title">Sage and Cedarwood</h2>
+                    <p class="product-price">$12.00</p>
+                </div>
+            </a>
+
+            <!-- Product 2 -->
+            <a href="product2.html" class="product-card">
+                <div class="product-image-container bg-product-2">
+                    <img src="h2.webp" alt="Cypress and Tea Tree">
+                </div>
+                <div class="product-info">
+                    <h2 class="product-title">Cypress and Tea Tree</h2>
+                    <p class="product-price">$12.00</p>
+                </div>
+            </a>
+
+            <!-- Product 3 -->
+            <a href="product3.html" class="product-card">
+                <div class="product-image-container bg-product-3">
+                    <img src="h3.webp" alt="Sandalwood and Rose">
+                </div>
+                <div class="product-info">
+                    <h2 class="product-title">Sandalwood and Rose</h2>
+                    <p class="product-price">$12.00</p>
+                </div>
+            </a>
+
+            <!-- Product 4 -->
+            <a href="product4.html" class="product-card">
+                <div class="product-image-container bg-product-4">
+                    <img src="home.webp" alt="Eucalyptus and Citrus">
+                </div>
+                <div class="product-info">
+                    <h2 class="product-title">Eucalyptus and Citrus</h2>
+                    <p class="product-price">$12.00</p>
+                </div>
+            </a>
+
+            <!-- Product 5 -->
+            <a href="product5.html" class="product-card">
+                <div class="product-image-container bg-product-5">
+                    <img src="s1.webp" alt="Lavender and Oatmeal">
+                </div>
+                <div class="product-info">
+                    <h2 class="product-title">Oatmeal and cinnamon</h2>
+                    <p class="product-price">$12.00</p>
+                </div>
+            </a>
+
+            <!-- Product 6 -->
+            <a href="product6.html" class="product-card">
+                <div class="product-image-container bg-product-6">
+                    <img src="s2.webp" alt="Rosemary Mint">
+                </div>
+                <div class="product-info">
+                    <h2 class="product-title">Oatmeal and cinnamon</h2>
+                    <p class="product-price">$12.00</p>
+                </div>
+            </a>
+
+            <!-- Product 7 -->
+            <a href="product7.html" class="product-card">
+                <div class="product-image-container bg-product-7">
+                    <img src="s3.webp" alt="Vanilla and Honey">
+                </div>
+                <div class="product-info">
+                    <h2 class="product-title">Camomile Make-Up Remover</h2>
+                    <p class="product-price">$12.00</p>
+                </div>
+            </a>
+
+            <!-- Product 8 -->
+            <a href="product8.html" class="product-card">
+                <div class="product-image-container bg-product-8">
+                    <img src="s4.webp" alt="Bergamot and Amber">
+                </div>
+                <div class="product-info">
+                    <h2 class="product-title">Rose Geranium Facial Serum</h2>
+                    <p class="product-price">$12.00</p>
+                </div>
+            </a>
+        </div>
+    </section>
+    <!-- Section End -->
+     <!-- 2nd part shop -->
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head> -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Custom Collab</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #EFECE6;
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Custom Collab Section */
+        .collab-section {
+            width: 100%;
+            background-color: #2D382B; /* Dark olive green background matching previous aesthetic */
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 80px 100px;
+            gap: 60px;
+        }
+
+        .collab-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            color: #ffffff;
+        }
+
+        .collab-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 64px;
+            font-weight: 400;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            letter-spacing: -1px;
+            color: #ffffff;
+        }
+
+        .collab-description {
+            font-family: 'Inter', sans-serif;
+            font-size: 16px;
+            line-height: 1.6;
+            color: #ffffff;
+            margin-bottom: 36px;
+            font-weight: 400;
+            max-width: 420px;
+        }
+
+        .contact-me-btn {
+            display: inline-block;
+            padding: 14px 32px;
+            border: 1px solid #ffffff;
+            border-radius: 50px;
+            text-decoration: none;
+            color: #ffffff;
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 500;
+            background-color: transparent;
+            transition: all 0.3s ease;
+        }
+
+        .contact-me-btn:hover {
+            background-color: #ffffff;
+            color: #2D382B;
+        }
+
+        .collab-image-container {
+            flex: 1;
+            max-width: 580px;
+            aspect-ratio: 1 / 1;
+            overflow: hidden;
+            background-color: #3b4639;
+        }
+
+        .collab-image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 968px) {
+            .collab-section {
+                flex-direction: column;
+                padding: 40px 20px;
+                text-align: left;
+                gap: 40px;
+            }
+
+            .collab-image-container {
+                width: 100%;
+                max-width: 100%;
+                order: -1; /* Places the image on top for mobile layout if preferred, or remove to keep below text */
+            }
+
+            .collab-title {
+                font-size: 42px;
+                margin-bottom: 20px;
+            }
+
+            .collab-description {
+                font-size: 14px;
+                margin-bottom: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Section Start -->
+    <section class="collab-section">
+        <div class="collab-content">
+            <h2 class="collab-title">Custom<br>Collab</h2>
+            <p class="collab-description">Let's work together on a formula crafted with your skin in mind.</p>
+            <a href="contact.html" class="contact-me-btn">Contact Me</a>
+        </div>
+        <div class="collab-image-container">
+            <img src="collab.webp" alt="Custom stacked soaps and abstract log decor">
+        </div>
+    </section>
+    <!-- Section End -->
+     <!-- footer -->
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head> -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alta Loma - Footer</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #EFECE6;
+            font-family: 'Inter', sans-serif;
+            color: #1a1a1a;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Footer Section */
+        .footer-section {
+            width: 100%;
+            background-color: #EFECE6;
+            padding: 80px 60px;
+            border-top: 1px solid #d4cfc4;
+        }
+
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1.5fr 1fr;
+            gap: 60px;
+            align-items: start;
+        }
+
+        /* Column 1: Image & Instagram Link */
+        .footer-col-left {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .footer-image-box {
+            width: 100%;
+            max-width: 280px;
+            aspect-ratio: 1 / 1;
+            overflow: hidden;
+            background-color: #e3dfd8;
+        }
+
+        .footer-image-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .footer-instagram-text {
+            font-size: 13px;
+            color: #1a1a1a;
+        }
+
+        .footer-instagram-text a {
+            color: #1a1a1a;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            font-weight: 500;
+        }
+
+        .footer-instagram-text a:hover {
+            opacity: 0.6;
+        }
+
+        /* Column 2: Newsletter Signup */
+        .footer-col-middle {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            max-width: 420px;
+        }
+
+        .newsletter-text {
+            font-size: 15px;
+            line-height: 1.5;
+            color: #1a1a1a;
+        }
+
+        .newsletter-form {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .email-input {
+            width: 100%;
+            padding: 16px 20px;
+            background-color: #ffffff;
+            border: 1px solid #d4cfc4;
+            font-size: 14px;
+            font-family: 'Inter', sans-serif;
+            color: #1a1a1a;
+            outline: none;
+        }
+
+        .email-input::placeholder {
+            color: #888888;
+        }
+
+        .sign-up-btn {
+            display: inline-block;
+            align-self: flex-start;
+            padding: 12px 32px;
+            border: 1px solid #1a1a1a;
+            border-radius: 50px;
+            background-color: transparent;
+            color: #1a1a1a;
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .sign-up-btn:hover {
+            background-color: #1a1a1a;
+            color: #EFECE6;
+        }
+
+        /* Column 3: Navigation Links */
+        .footer-col-right {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            align-items: flex-end;
+        }
+
+        .footer-nav-link {
+            font-size: 13px;
+            color: #1a1a1a;
+            text-decoration: none;
+            transition: opacity 0.2s;
+        }
+
+        .footer-nav-link:hover {
+            opacity: 0.6;
+        }
+
+        .squarespace-credit {
+            margin-top: 6px;
+            font-size: 13px;
+            color: #1a1a1a;
+        }
+
+        .squarespace-credit a {
+            color: #1a1a1a;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .squarespace-credit a:hover {
+            opacity: 0.6;
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 968px) {
+            .footer-section {
+                padding: 40px 20px;
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .footer-col-right {
+                align-items: flex-start;
+            }
+
+            .footer-image-box {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Section Start -->
+    <section class="footer-section">
+        <div class="footer-container">
+            <!-- Left Column: Image & Instagram link -->
+            <div class="footer-col-left">
+                <div class="footer-image-box">
+                    <img src="f image.webp" alt="Product thumbnail">
+                </div>
+                <p class="footer-instagram-text">Follow us on <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a></p>
+            </div>
+
+            <!-- Middle Column: Newsletter Signup Form -->
+            <div class="footer-col-middle">
+                <p class="newsletter-text">Sign up to receive updates and 10% off your first purchase.</p>
+                <form class="newsletter-form" onsubmit="event.preventDefault();">
+                    <input type="email" class="email-input" placeholder="Email Address" required>
+                    <button type="submit" class="sign-up-btn">Sign Up</button>
+                </form>
+            </div>
+
+            <!-- Right Column: Navigation Links & Squarespace Credit -->
+            <div class="footer-col-right">
+                <a href="shop.html" class="footer-nav-link">Shop</a>
+                <a href="journal.html" class="footer-nav-link">Journal</a>
+                <a href="about.html" class="footer-nav-link">About</a>
+                <a href="contact.html" class="footer-nav-link">Contact</a>
+          
+                <p class="squarespace-credit">Made with <a href="https://www.squarespace.com" target="_blank" rel="noopener noreferrer">Squarespace</a></p>
+            </div>
+        </div>
+    </section>
+    <!-- Section End -->
+
+</body>
+</html>
+</body>
+</html>
+</body>
+</html>

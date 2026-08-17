@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Console | Known Coder</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      background-color: #EFECE6;
+      font-family: 'Inter', sans-serif;
+      color: #1a1a1a;
+      -webkit-font-smoothing: antialiased;
+    }
+    .font-serif {
+      font-family: 'Playfair Display', serif;
+    }
+  </style>
+</head>
+<body class="min-h-screen p-3 sm:p-6 lg:p-10">
+
+  <!-- ================= AUTH SCREEN ================= -->
+  <div id="login-screen" class="min-h-[80vh] flex items-center justify-center px-3">
+    <div class="max-w-md w-full bg-[#EFECE6] border border-[#d4cfc4] rounded-3xl p-6 sm:p-10 shadow-lg space-y-6 text-center">
+      <a href="index.html" class="font-serif text-3xl font-normal tracking-tight text-[#1a1a1a] block">
+        Known Coder
+      </a>
+      <div class="w-12 h-12 rounded-full border border-[#1a1a1a] flex items-center justify-center mx-auto text-lg text-[#1a1a1a]">
+        🔒
+      </div>
+      <div>
+        <h2 class="font-serif text-2xl font-normal text-[#1a1a1a]">Admin Access</h2>
+        <p class="text-[11px] text-[#666] tracking-wider uppercase mt-1">Enter password to unlock store console</p>
+      </div>
+
+      <form onsubmit="handleLogin(event)" class="space-y-4 text-left">
+        <div>
+          <input 
+            type="password" 
+            id="password-input"
+            placeholder="Enter Admin Password..."
+            class="w-full bg-white border border-[#d4cfc4] text-xs px-4 py-3.5 rounded-full focus:outline-none focus:border-[#1a1a1a] font-medium"
+            required
+            autofocus
+          />
+          <p id="auth-error" class="text-rose-600 text-xs font-medium mt-2 hidden">Incorrect password. Please try again.</p>
+        </div>
+
+        <button 
+          type="submit" 
+          class="w-full bg-[#1a1a1a] hover:bg-[#333] text-[#EFECE6] text-[11px] font-medium uppercase tracking-[2px] py-3.5 rounded-full transition-all"
+        >
+          Unlock Console
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= MAIN ADMIN CONSOLE ================= -->
+  <div id="dashboard-screen" class="max-w-7xl mx-auto space-y-6 sm:space-y-8 hidden">
+    
+    <!-- Toast Message -->
+    <div id="toast-box" class="fixed bottom-6 right-6 z-50 bg-[#2D382B] text-white px-5 py-3 rounded-full shadow-2xl font-medium text-xs hidden items-center gap-2 tracking-wider">
+      <span id="toast-msg">Notification</span>
+    </div>
+
+    <!-- Header Section -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#d4cfc4] pb-5 sm:pb-6">
+      <div>
+        <a href="index.html" class="font-serif text-xl sm:text-2xl font-normal tracking-tight text-[#1a1a1a]">Known Coder</a>
+        <h1 class="font-serif text-2xl sm:text-4xl font-normal text-[#1a1a1a] mt-1">Store Console</h1>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+        <a 
+          href="index.html"
+          class="border border-[#1a1a1a] text-[#1a1a1a] hover:bg-[#1a1a1a] hover:text-[#EFECE6] px-4 sm:px-5 py-2 sm:py-2.5 rounded-full text-[10px] sm:text-[11px] uppercase tracking-[1.5px] font-medium transition-all"
+        >
+          View Store
+        </a>
+        <button 
+          onclick="openAddModal()"
+          class="bg-[#1a1a1a] hover:bg-[#333] text-[#EFECE6] px-4 sm:px-5 py-2 sm:py-2.5 rounded-full text-[10px] sm:text-[11px] uppercase tracking-[1.5px] font-medium shadow-sm transition-all"
+        >
+          + Add Soap / Item
+        </button>
+        <button 
+          onclick="handleLogout()"
+          title="Lock Console"
+          class="border border-rose-400 text-rose-700 hover:bg-rose-50 px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-full text-[10px] sm:text-[11px] uppercase tracking-[1.5px] font-medium transition-all"
+        >
+          Lock
+        </button>
+      </div>
+    </div>
+
+    <!-- 5 Top Metric Cards -->
+    <div class="grid grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4">
+      <div class="bg-white border border-[#d4cfc4] p-4 sm:p-5 rounded-2xl shadow-xs space-y-1">
+        <p class="text-[#777] text-[9px] sm:text-[10px] uppercase tracking-[1.5px] font-medium">Catalog Items</p>
+        <h2 id="kpi-products" class="font-serif text-2xl sm:text-3xl text-[#1a1a1a]">0 Items</h2>
+      </div>
+
+      <div class="bg-[#2D382B] text-white p-4 sm:p-5 rounded-2xl shadow-xs space-y-1 col-span-2 sm:col-span-1">
+        <p class="text-[#a4b8c2] text-[9px] sm:text-[10px] uppercase tracking-[1.5px] font-medium">Delivered Revenue</p>
+        <h2 id="kpi-revenue" class="font-serif text-2xl sm:text-3xl">$0.00</h2>
+      </div>
+
+      <div class="bg-white border border-[#d4cfc4] p-4 sm:p-5 rounded-2xl shadow-xs space-y-1">
+        <p class="text-[#777] text-[9px] sm:text-[10px] uppercase tracking-[1.5px] font-medium">Pending Orders</p>
+        <h2 id="kpi-pending" class="font-serif text-2xl sm:text-3xl text-amber-700">0 Active</h2>
+      </div>
+
+      <div class="bg-white border border-[#d4cfc4] p-4 sm:p-5 rounded-2xl shadow-xs space-y-1">
+        <p class="text-[#777] text-[9px] sm:text-[10px] uppercase tracking-[1.5px] font-medium">Cancelled Orders</p>
+        <h2 id="kpi-cancelled" class="font-serif text-2xl sm:text-3xl text-rose-700">0 Cancelled</h2>
+      </div>
+
+      <div class="bg-white border border-[#d4cfc4] p-4 sm:p-5 rounded-2xl shadow-xs space-y-1 col-span-2 sm:col-span-1">
+        <p class="text-[#777] text-[9px] sm:text-[10px] uppercase tracking-[1.5px] font-medium">Total Orders Placed</p>
+        <h2 id="kpi-orders" class="font-serif text-2xl sm:text-3xl text-[#1a1a1a]">0 Orders</h2>
+      </div>
+    </div>
+
+    <!-- Tab Bar -->
+    <div class="flex border-b border-[#d4cfc4] space-x-2 sm:space-x-4 overflow-x-auto pb-1">
+      <button
+        onclick="switchTab('inventory')"
+        id="tab-btn-inventory"
+        class="px-5 sm:px-6 py-2 sm:py-2.5 rounded-full text-xs uppercase tracking-[1.5px] font-medium whitespace-nowrap bg-[#1a1a1a] text-[#EFECE6]"
+      >
+        Inventory (<span id="tab-prod-count">0</span>)
+      </button>
+
+      <button
+        onclick="switchTab('orders')"
+        id="tab-btn-orders"
+        class="px-5 sm:px-6 py-2 sm:py-2.5 rounded-full text-xs uppercase tracking-[1.5px] font-medium whitespace-nowrap bg-transparent text-[#1a1a1a] border border-[#d4cfc4]"
+      >
+        Customer Orders (<span id="tab-order-count">0</span>)
+      </button>
+
+      <button
+        onclick="switchTab('analytics')"
+        id="tab-btn-analytics"
+        class="px-5 sm:px-6 py-2 sm:py-2.5 rounded-full text-xs uppercase tracking-[1.5px] font-medium whitespace-nowrap bg-transparent text-[#1a1a1a] border border-[#d4cfc4]"
+      >
+        Analytics
+      </button>
+    </div>
+
+    <!-- ================= TAB 1: INVENTORY ================= -->
+    <div id="tab-inventory" class="bg-white border border-[#d4cfc4] p-4 sm:p-8 rounded-3xl shadow-xs space-y-6">
+      <div class="flex flex-col sm:flex-row gap-3 sm:items-center justify-between">
+        <input 
+          type="text" 
+          id="search-input"
+          placeholder="Search soaps or fragrance..." 
+          oninput="renderProducts()"
+          class="w-full sm:max-w-md bg-[#EFECE6] border border-[#d4cfc4] text-xs px-4 py-2.5 sm:py-3 rounded-full focus:outline-none focus:border-[#1a1a1a]"
+        />
+        <select
+          id="category-filter"
+          onchange="renderProducts()"
+          class="bg-[#EFECE6] border border-[#d4cfc4] text-xs px-4 py-2.5 sm:py-3 rounded-full font-medium text-[#1a1a1a] outline-none"
+        >
+          <option value="All">All Botanical Categories</option>
+          <option value="Soaps">Soaps</option>
+          <option value="Skincare">Skincare</option>
+          <option value="Fragrance">Fragrance</option>
+          <option value="Bath & Body">Bath & Body</option>
+        </select>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse min-w-[650px]">
+          <thead>
+            <tr class="text-[#777] text-[10px] uppercase tracking-wider font-semibold border-b border-[#EFECE6] pb-3">
+              <th class="pb-3">Product</th>
+              <th class="pb-3">Category</th>
+              <th class="pb-3">Stock Level</th>
+              <th class="pb-3">Price</th>
+              <th class="pb-3 text-right">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="product-table-body" class="divide-y divide-[#EFECE6]"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ================= TAB 2: CUSTOMER ORDERS ================= -->
+    <div id="tab-orders" class="bg-white border border-[#d4cfc4] p-4 sm:p-8 rounded-3xl shadow-xs space-y-6 hidden">
+      <div>
+        <h2 class="font-serif text-xl sm:text-2xl font-normal text-[#1a1a1a]">Customer Purchases</h2>
+        <p class="text-xs text-[#777] mt-1">Live feed of orders with product image and customer shipping details</p>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse min-w-[850px]">
+          <thead>
+            <tr class="text-[#777] text-[10px] uppercase tracking-wider font-semibold border-b border-[#EFECE6] pb-3">
+              <th class="pb-3">Item Purchased</th>
+              <th class="pb-3">Customer Details</th>
+              <th class="pb-3">Shipping Address</th>
+              <th class="pb-3">Date</th>
+              <th class="pb-3">Amount</th>
+              <th class="pb-3">Order Status</th>
+              <th class="pb-3 text-right">Action / Invoice</th>
+            </tr>
+          </thead>
+          <tbody id="order-table-body" class="divide-y divide-[#EFECE6]"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ================= TAB 3: ANALYTICS (ENHANCED) ================= -->
+    <div id="tab-analytics" class="space-y-6 hidden">
+      
+      <!-- Top Title -->
+      <div class="bg-white border border-[#d4cfc4] p-5 sm:p-6 rounded-2xl shadow-xs space-y-1">
+        <h2 class="font-serif text-xl sm:text-2xl font-normal text-[#1a1a1a]">Store Performance & Growth</h2>
+        <p class="text-xs text-[#777]">Financial breakdown, fulfillment pipeline, and operational insights.</p>
+      </div>
+
+      <!-- Financial Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
+        <div class="bg-[#2D382B] text-white p-6 rounded-3xl space-y-2 shadow-xs">
+          <p class="text-[#a4b8c2] text-[10px] uppercase tracking-[1.5px] font-semibold">Fulfilled Cashflow</p>
+          <h3 id="ana-realized-rev" class="font-serif text-3xl">$0.00</h3>
+          <p class="text-[11px] text-[#e3dfd8] opacity-80 pt-2 border-t border-white/10">100% Verified Delivered Orders</p>
+        </div>
+
+        <div class="bg-white border border-[#d4cfc4] p-6 rounded-3xl space-y-2 shadow-xs">
+          <p class="text-[#777] text-[10px] uppercase tracking-[1.5px] font-semibold">In-Pipeline Value</p>
+          <h3 id="ana-pipeline-rev" class="font-serif text-3xl text-amber-700">$0.00</h3>
+          <p class="text-[11px] text-[#888] pt-2 border-t border-[#EFECE6]">Pending & Shipped Shipments</p>
+        </div>
+
+        <div class="bg-white border border-[#d4cfc4] p-6 rounded-3xl space-y-2 shadow-xs">
+          <p class="text-[#777] text-[10px] uppercase tracking-[1.5px] font-semibold">Average Order Value</p>
+          <h3 id="ana-aov" class="font-serif text-3xl text-[#1a1a1a]">$0.00</h3>
+          <p class="text-[11px] text-[#888] pt-2 border-t border-[#EFECE6]">Per customer checkout</p>
+        </div>
+      </div>
+
+      <!-- Volume & Fulfillment Meters -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        
+        <!-- Fulfillment Breakdown -->
+        <div class="bg-white border border-[#d4cfc4] p-6 sm:p-8 rounded-3xl shadow-xs space-y-5">
+          <h3 class="font-serif text-xl text-[#1a1a1a]">Fulfillment Status Distribution</h3>
+          
+          <div class="space-y-4 text-xs">
+            <div>
+              <div class="flex justify-between mb-1.5 font-medium">
+                <span class="text-[#2D382B]">Delivered Success</span>
+                <span id="pct-delivered" class="font-mono">0%</span>
+              </div>
+              <div class="w-full bg-[#EFECE6] h-2.5 rounded-full overflow-hidden">
+                <div id="bar-delivered" class="bg-[#2D382B] h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between mb-1.5 font-medium">
+                <span class="text-amber-800">Pending & Processing</span>
+                <span id="pct-pending" class="font-mono">0%</span>
+              </div>
+              <div class="w-full bg-[#EFECE6] h-2.5 rounded-full overflow-hidden">
+                <div id="bar-pending" class="bg-amber-600 h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between mb-1.5 font-medium">
+                <span class="text-rose-700">Cancelled / Returned</span>
+                <span id="pct-cancelled" class="font-mono">0%</span>
+              </div>
+              <div class="w-full bg-[#EFECE6] h-2.5 rounded-full overflow-hidden">
+                <div id="bar-cancelled" class="bg-rose-500 h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Order Count Metrics Grid -->
+        <div class="bg-white border border-[#d4cfc4] p-6 sm:p-8 rounded-3xl shadow-xs space-y-4">
+          <h3 class="font-serif text-xl text-[#1a1a1a]">Operational Counts</h3>
+          <div class="grid grid-cols-2 gap-4">
+            <div class="p-4 bg-[#EFECE6] rounded-2xl">
+              <p class="text-[10px] uppercase tracking-wider text-[#777] font-semibold">Total Orders</p>
+              <h4 id="stat-total-orders" class="font-serif text-2xl text-[#1a1a1a] mt-1">0</h4>
+            </div>
+            <div class="p-4 bg-[#EFECE6] rounded-2xl">
+              <p class="text-[10px] uppercase tracking-wider text-[#777] font-semibold">Completed</p>
+              <h4 id="stat-delivered" class="font-serif text-2xl text-[#2D382B] mt-1">0</h4>
+            </div>
+            <div class="p-4 bg-[#EFECE6] rounded-2xl">
+              <p class="text-[10px] uppercase tracking-wider text-[#777] font-semibold">Pending / In-Transit</p>
+              <h4 id="stat-pending-shipped" class="font-serif text-2xl text-amber-700 mt-1">0</h4>
+            </div>
+            <div class="p-4 bg-[#EFECE6] rounded-2xl">
+              <p class="text-[10px] uppercase tracking-wider text-[#777] font-semibold">Cancelled</p>
+              <h4 id="stat-cancelled" class="font-serif text-2xl text-rose-700 mt-1">0</h4>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- ADD / EDIT MODAL -->
+  <div id="product-modal" class="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-3 sm:p-4 hidden">
+    <div class="bg-[#EFECE6] border border-[#d4cfc4] rounded-3xl max-w-lg w-full p-5 sm:p-8 space-y-5 relative shadow-2xl max-h-[90vh] overflow-y-auto">
+      <button onclick="closeModal()" class="absolute top-4 sm:top-5 right-4 sm:right-5 text-lg text-[#1a1a1a] hover:opacity-60">✕</button>
+      <h2 id="modal-title" class="font-serif text-xl sm:text-2xl font-normal text-[#1a1a1a]">Add New Botanical Item</h2>
+
+      <form id="product-form" onsubmit="handleProductSubmit(event)" class="space-y-3.5 text-xs">
+        <input type="hidden" id="form-id" />
+        
+        <div>
+          <label class="block font-medium text-[10px] uppercase tracking-wider text-[#555] mb-1">Product Title</label>
+          <input type="text" id="form-name" required placeholder="e.g. Eucalyptus and Citrus" class="w-full bg-white border border-[#d4cfc4] text-xs px-3.5 py-2.5 rounded-xl outline-none" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block font-medium text-[10px] uppercase tracking-wider text-[#555] mb-1">Brand</label>
+            <input type="text" id="form-brand" required placeholder="Known Coder" class="w-full bg-white border border-[#d4cfc4] text-xs px-3.5 py-2.5 rounded-xl outline-none" />
+          </div>
+          <div>
+            <label class="block font-medium text-[10px] uppercase tracking-wider text-[#555] mb-1">Category</label>
+            <select id="form-category" class="w-full bg-white border border-[#d4cfc4] text-xs px-3.5 py-2.5 rounded-xl font-medium outline-none">
+              <option value="Soaps">Soaps</option>
+              <option value="Skincare">Skincare</option>
+              <option value="Fragrance">Fragrance</option>
+              <option value="Bath & Body">Bath & Body</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2.5">
+          <div>
+            <label class="block font-medium text-[10px] uppercase tracking-wider text-[#555] mb-1">Price (₹)</label>
+            <input type="number" id="form-price" required placeholder="12" class="w-full bg-white border border-[#d4cfc4] text-xs px-3.5 py-2.5 rounded-xl outline-none" />
+          </div>
+          <div>
+            <label class="block font-medium text-[10px] uppercase tracking-wider text-[#555] mb-1">M.R.P (₹)</label>
+            <input type="number" id="form-mrp" placeholder="15" class="w-full bg-white border border-[#d4cfc4] text-xs px-3.5 py-2.5 rounded-xl outline-none" />
+          </div>
+          <div>
+            <label class="block font-medium text-[10px] uppercase tracking-wider text-[#555] mb-1">Stock</label>
+            <input type="number" id="form-stock" required placeholder="10" class="w-full bg-white border border-[#d4cfc4] text-xs px-3.5 py-2.5 rounded-xl outline-none" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-medium text-[10px] uppercase tracking-wider text-[#555] mb-1">Image Filename / URL</label>
+          <input type="text" id="form-image" required placeholder="h1.webp or https://..." class="w-full bg-white border border-[#d4cfc4] text-xs px-3.5 py-2.5 rounded-xl outline-none" />
+        </div>
+
+        <button type="submit" id="modal-submit-btn" class="w-full bg-[#1a1a1a] hover:bg-[#333] text-[#EFECE6] text-[10px] sm:text-[11px] uppercase tracking-[2px] font-medium py-3 rounded-full shadow-md transition-all mt-2">
+          Save to Catalog
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script src="admin.js"></script>
+</body>
+</html>
